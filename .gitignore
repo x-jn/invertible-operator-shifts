@@ -1,0 +1,10 @@
+.lake/
+.codebase-memory/
+*.olean*
+*.ilean
+.work/
+.DS_Store
+*.aux
+*.log
+*.out
+logs/

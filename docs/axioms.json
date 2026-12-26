@@ -1,0 +1,297 @@
+{
+  "IBWS.HPData.hyper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.Major.good": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.curve_inverse_asymptotic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.curve_separates": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.dual_model": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.ev_contradiction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.extract": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.kills_space": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.tail_cut": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.v_concave": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.v_diverges": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.v_monotone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.v_ratio": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.MidFamily.weak": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.SystemB.bounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.SystemB.log_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.commutant_finiteRank_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.compression_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.diagonal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.disk_division": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.fibre_finiteRank_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.full_root_limit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.hasHyper_unitary": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.hp_matrix": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.localized": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.modelB": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.noCompactA": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.noFibreCompact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.noStrongA": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.noStrongA_neg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.oriented_hyper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.overlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.right_root_limit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.root_on_single": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.separatesA": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.shift_neg_hyper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.shift_pos_hyper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.spectrum_shift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.stable_pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.theoremA": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.theoremA_full": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.theoremB": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.theoremCompact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.theoremHP44": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.theoremInterpolation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.theoremStrong": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.theoremTruncation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.trivialHyperlat_iff_separates": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.trivialHyperlat_iff_transitive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.uniqueA": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.uniqueB": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWSRegistry.hamid_pearcy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWSRegistry.interpolation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWSRegistry.near_identity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWSRegistry.one_end": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWSRegistry.root_criterion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWSRegistry.shift_roots": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWSRegistry.truncation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWSRegistry.two_point": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

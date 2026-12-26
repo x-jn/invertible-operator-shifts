@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "IBWSRegistry.two_point",
+    "IBWSRegistry.near_identity",
+    "IBWSRegistry.root_criterion",
+    "IBWSRegistry.one_end",
+    "IBWSRegistry.shift_roots",
+    "IBWSRegistry.hamid_pearcy",
+    "IBWSRegistry.truncation",
+    "IBWSRegistry.interpolation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

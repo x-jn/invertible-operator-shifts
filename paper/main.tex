@@ -1,0 +1,1105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[left=28mm,right=28mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123852}
+\definecolor{muted}{HTML}{526578}
+\definecolor{accent}{HTML}{006F68}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={Invertible bilateral operator-weighted shifts with transitive commutant},
+ pdfauthor={Jianuo Xu},pdfsubject={Functional analysis and operator theory},
+ pdfkeywords={hyperinvariant subspace, bilateral shift, transitive commutant}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{muted}Invertible bilateral operator-weighted shifts}
+\fancyhead[R]{\small\color{muted}Jianuo Xu}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt plus 0.5pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\pn}[1]{\section*{\color{ink}#1}}
+\newcommand{\shd}[1]{\subsection*{\color{ink}#1}}
+\newcommand{\tagh}[1]{\par\noindent\textbf{\color{accent}#1}\enspace}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\avg}[1]{\operatorname{Avg}_{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\clos}{\overline}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\bn}{\mathbf{1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Invertible bilateral operator-weighted shifts\\[4pt]
+with transitive commutant\par}
+\vspace{10pt}
+{\large Jianuo Xu\par}
+\end{center}
+\begin{abstract}
+We construct invertible bilateral shifts of infinite multiplicity with
+commuting positive weights for which every nonzero vector has a dense
+orbit under the commutant. In one example every weight has spectrum
+$\{2^{-16},1\}$. In a second family the weights tend in norm to the
+identity at both ends and can be uniformly close to it. Their spectrum is the unit circle. Both the shift and its adjoint are strongly
+stable, and the logarithm of the inverse power norm has order
+$n/\log(n+2)$. The proof reduces orthogonality to the commutant to a
+scalar convolution identity and estimates its truncations on long
+blocks. In the other direction, a nonscalar strong limit of the
+weights at one end forces a nontrivial hyperinvariant subspace under
+the same commutativity and uniform positivity hypotheses. This gives
+an affirmative answer to Hamid and Pearcy's Problem~4.4.
+\end{abstract}
+{\small\noindent\emph{2020 Mathematics Subject Classification.} 47A15, 47B37.\par
+\noindent\emph{Keywords.} Hyperinvariant subspace, bilateral weighted shift, transitive algebra,
+strong stability.\par}
+
+\pn{Introduction}
+Let $\HH$ be a separable infinite-dimensional complex Hilbert space. Consider the shift
+\[
+   (Tf)_{n+1}=A_nf_n,\qquad
+   f\in\ell^2(\Z,\HH),\qquad
+   \sup_{n\in\Z}\bigl(\|A_n\|+\|A_n^{-1}\|\bigr)<\infty .
+\]
+Here $A_n\in\B(\HH)$. The subspace of vectors supported on the nonnegative integers is
+invariant for $T$. It fails to be invariant for $T^{-1}\in\{T\}'$, the commutant of $T$. A closed linear subspace is
+\emph{hyperinvariant} for $T$ if every member of $\{T\}'$ preserves it.
+Must there be such a subspace other than $0$ and the whole space?
+
+For scalar weights this question goes back to Shields
+\cite[Question~23]{Shields}. In finite multiplicity the answer is
+affirmative even without invertibility, provided the shift is nonzero
+\cite[Theorem~4]{Xu}. In infinite multiplicity the answer changes
+even when the weights commute and a single positive constant bounds all
+of them below. We say that $\{T\}'$ is \emph{transitive} if $\{T\}'f$
+is dense for every $f\ne0$. The closure of each orbit is a hyperinvariant
+subspace containing $f$, so transitivity is equivalent to triviality of
+the closed hyperinvariant subspaces.
+
+\tagh{Theorem A.}There are pairwise commuting nonzero proper orthogonal
+projections $E_n$ on $\HH$ such that the shift with weights
+\[
+             A_n=E_n+2^{-16}(I-E_n)
+\]
+has transitive commutant. It satisfies $\|T\|=1$ and $\|T^{-1}\|=2^{16}$.
+
+\tagh{Theorem B.}For every $0<\varepsilon\le1$ there is an invertible shift
+$T$ with transitive commutant and commuting positive weights satisfying
+\[
+ \e^{-2\varepsilon}I\le A_n\le I,\qquad
+ \lim_{|n|\to\infty}\|A_n-I\|=0 .
+\]
+It has spectrum $\T=\{z\in\C:|z|=1\}$, and $T^m,(T^*)^m\to0$ strongly.
+For every integer $m\ge0$,
+\[
+ \frac{\varepsilon m}{\log(m+2)}
+ \le \log\|T^{-m}\| \le \frac{40002m}{\log(m+2)} .
+\]
+Thus $\|T-U_0\|\le1-\e^{-2\varepsilon}$ for the unweighted right shift $U_0$.
+
+\shd{Related results}
+The construction of OpenAI \cite{OAI} gives a quasinilpotent operator
+with transitive commutant. In the bilateral shift of M\"uller and
+Tomilov \cite[\S\S3--5]{MT}, the norms of the multiplication weights
+decay at least exponentially at both ends. In such examples no uniform
+bound on the inverses of the weights is possible. We use the idea of
+intertwining two scalar fibers by changing the parameter of a function.
+The issue here is to preclude an annihilating pair while keeping every
+successive weight ratio bounded above and below.
+
+Kmita and Lizama \cite[Theorem~E]{KL} already give invertible
+contractions with unit circle spectrum and transitive commutant.
+Each sufficiently late time of their uniformly continuous semigroup
+is such an example. The semigroup and its adjoint tend strongly to
+zero. See also \cite[Proposition~11.2]{KL} for the distinction between
+invariant and hyperinvariant subspaces of powers. Suciu
+\cite[Theorem~2.5]{Suciu} proves that a nonscalar contraction with
+transitive commutant must belong to $C_{00}$, meaning that it and its
+adjoint are strongly stable. Theorem~B gives such examples in shift form
+with explicit positive weights approaching $I$ and quantitative control of
+inverse powers.
+
+The growth estimate can be compared with the orbit criterion of
+Atzmon \cite[Theorem~1.3]{Atzmon}. For an invertible nonscalar operator,
+a sufficient uniform condition resulting from that criterion is
+\[
+       \sum_{n\in\Z}\frac{\log^+\|T^n\|}{1+n^2}<\infty .
+\]
+For Theorem~B the negative powers contribute a divergent series of
+order $\sum_{n\ge2}1/(n\log n)$. This comparison concerns the
+operator-norm condition alone. The orbit criterion allows separate
+vectors for the operator and its dual.
+
+\shd{Method and further results}
+If a commutant orbit fails to be dense, localization gives two nonzero
+scalar sequences whose convolution vanishes at every integer. We translate
+the parameter space to order the weights at late scales. On infinitely
+many long blocks the order is strict. Each coefficient of a truncated
+product then has two estimates, one from the retained pairs and one from
+their complement. They are strongest in different ranges and together
+force uniform smallness.
+
+Sections~1--3 turn this smallness into a contradiction using the Mahler
+measure of two polynomials. In Section~4 the slopes decrease to zero,
+so the exponential loss in a degree-based bound is too large.
+Propagation of a lower bound around a narrow annulus replaces that step.
+Section~5 gives a separate construction by interpolation. It uses
+Esterle and Volberg \cite[Theorem~5.8]{EV} to obtain a single analytic
+vector. Theorems~A and~B are independent of this input.
+
+Section~6 shows that a nonscalar strong subsequential limit of
+$|T^n|^{1/n}$ forces a nontrivial hyperinvariant subspace. For operators
+in a $\mathrm{II}_1$ factor, Haagerup and Schultz \cite[Theorem~8.1]{HS}
+prove existence of the full strong limit and identify its spectral
+subspaces for $[0,r]$ as hyperinvariant. Our criterion applies on any
+complex Hilbert space. With commuting uniformly positive weights it
+suffices that one tail have a nonscalar strong limit. This recovers the
+existence assertion in Hamid and Pearcy's Problem~4.4 \cite{HP}.
+The companion paper \cite[\S8]{Xu3} uses products on one fiber to give
+a strictly increasing family in that problem. Here the roots converge
+on the whole Hilbert sum. The scalar limit in Theorem~B does not meet
+the interval hypothesis of \cite{HP}. Section~7 treats compact operators
+and the failure of strong convergence in Theorem~A.
+
+\pn{1 \quad A localization lemma}
+Let $(X,\mu)$ be a probability space. For $i\in\Z$ let $x\mapsto w_x(i)$
+be positive, finite and measurable. Suppose that for a constant $b_0\ge1$
+\[
+       b_0^{-1}\le w_x(i+1)/w_x(i)\le b_0 .
+\]
+On $\ell^2(\Z,L^2(X,\mu))$ take the invertible shift
+\[
+    (Tf)_{i+1}(x)=\lambda\,\frac{w_x(i+1)}{w_x(i)}f_i(x),
+             \qquad \lambda>0 .
+\]
+All identities between functions hold almost everywhere. Our inner
+products are conjugate linear in the first argument. Write $\ell^2(w)$
+for the scalar sequence space with norm $\|(w(i)a_i)_i\|_2$.
+
+Suppose that the commutant fails to be transitive. There are then nonzero
+$f,u$ with $\la u,Cf\ra=0$ for every $C\in\{T\}'$. Choose measurable
+representatives for their coordinates. Let $A$ and $B$ be the sets where
+the respective sequences are nonzero. Both have positive measure.
+
+\tagh{Localization lemma.}Suppose that $\tau$ is a measure-preserving
+transformation of $X$ and that $D$ is measurable with
+\[
+ \sup_{i\in\Z}\frac{w_y(i)}{w_{\tau y}(i)}\le K<\infty
+       \quad\text{for a.e. }y\in D,\qquad
+       \mu(B\cap D\cap\tau^{-1}A)>0 .
+\]
+For a point $y$ in this intersection and $x=\tau y$, there exist scalar
+sequences $F,b$ satisfying
+\begin{equation}\label{norm}
+  \|(F_i w_x(i))_i\|_2=\|(b_l/w_y(-l))_l\|_2=1,\qquad
+  \sum_{i+l=p}F_i b_l=0\quad(p\in\Z).
+\end{equation}
+The sums converge absolutely. We may impose any additional condition
+holding almost everywhere on the intersection.
+
+\begin{proof}
+For an integer $p$ and a measurable set $E$ define
+\[
+  (C_{p,E}v)_i(y)=\bn_{D\cap E}(y)
+      \frac{w_y(i)}{w_{\tau y}(i+p)}v_{i+p}(\tau y).
+\]
+The quotient is bounded on $D$ by $Kb_0^{|p|}$. Preservation of measure
+therefore makes this a well-defined bounded operator of norm at most
+$Kb_0^{|p|}$. Substitution in either order at coordinate $i+1$ gives the
+same multiplier $\lambda w_y(i+1)/w_{\tau y}(i+p)$ on $D\cap E$.
+Thus $C_{p,E}$ commutes with $T$. By Cauchy--Schwarz,
+the integral of the absolute sum of the terms in the pairing is at most
+$Kb_0^{|p|}\|u\|\|f\|$. As $E$ is arbitrary, orthogonality implies
+\[
+ \sum_{i\in\Z}\overline{u_i(y)}w_y(i)
+               \frac{f_{i+p}(\tau y)}{w_{\tau y}(i+p)}=0
+                    \quad\text{for a.e. }y\in D .
+\]
+Intersect these full-measure sets over $p$, also requiring square
+summability of $f(\tau y)$ and $u(y)$ and absolute convergence of all
+the sums. Choose $y$ in the indicated overlap and take
+$F_i=f_i(x)/w_x(i)$ and $b_l=\overline{u_{-l}(y)}w_y(-l)$.
+The two sequences have finite positive weighted norms. Dividing each
+by its norm gives \eqref{norm}.
+\end{proof}
+
+For any subset of the pairs $i+l=p$, Cauchy--Schwarz now gives
+\begin{equation}\label{cs}
+ \sum_{\text{such pairs}} |F_i|w_x(i)\,|b_l|/w_y(-l)\le 1 .
+\end{equation}
+
+\pn{2 \quad Ordered pairs of fibers}
+Set $q_k=2^{k+1}$ for $k\ge0$ and let
+\[
+ X=\prod_{k\ge0}\Z/q_k\Z
+\]
+with normalized Haar measure $\mu$, the product of the uniform laws. Use representatives $0,\ldots,q_k-1$ for
+comparisons. The space $\HH=L^2(X)$ is separable by cylinder approximation
+and infinite dimensional by independence. It is nonatomic since prefix atoms
+have masses tending uniformly to zero. Unitary identification with any
+separable infinite-dimensional complex Hilbert space transports all
+conclusions of Theorems~A and~B coordinate by coordinate.
+
+List the pairs $(k,r)$ with $1\le r<q_k$ in any order without repetition, indexed by
+$j=1,2,\ldots$. For the pair indexed by $j$ put
+\[
+ \sigma_j(x)=
+ \begin{cases}
+  +1 & x_k\ge r,\\
+  -1 & x_k<r .
+ \end{cases}
+\]
+Fix increasing integer endpoints $0=N_0<N_1<\cdots$. Write $j(s)$ for the
+index of the block $N_{j-1}<s\le N_j$, $s\ge1$.
+
+\shd{Obtaining overlap without a wrap in late coordinates}
+Given positive-measure $A,B\subset X$, there exist an integer $m$ and a
+measure-preserving translation $\tau$ of $X$ with the following properties. For
+\[
+ D_m=\{y:y_k\ne q_k-1\ \text{for every }k\ge m\},
+\]
+we have
+\[
+ \mu(B\cap D_m\cap\tau^{-1} A)>0,\qquad
+ (\tau y)_k=y_k+1\quad(k\ge m,\ y\in D_m).
+\]
+To see this, let $G$ be the countable dense subgroup of finitely
+supported translations. For any $a\in X$, the union
+$\bigcup_{g\in G}(A-a-g)$ has full measure. Indeed its indicator is
+invariant under $G$ and, by continuity of translations on $L^2(X)$,
+under all of $X$. Averaging over $X$ makes it constant almost everywhere,
+and the union has positive measure. Take $a=(1,1,\ldots)$. Some
+$\tau y=y+a+g$ therefore gives positive overlap with $B$.
+Since $\sum_{k\ge0}q_k^{-1}<\infty$, the Borel--Cantelli lemma shows
+that $\bigcup_m D_m$ has full measure. Increasing $m$ past the support
+of $g$ gives the two assertions.
+
+\shd{Infinitely many strict comparisons}
+For every $y\in D_m$ and $x=\tau y$, all blocks with $k\ge m$ have
+$\sigma_j(x)\ge\sigma_j(y)$. For \emph{each} $k\ge m$ there is a block
+with $r=y_k+1$ and therefore
+\begin{equation}\label{cross}
+     \sigma_j(x)=+1,\qquad \sigma_j(y)=-1 .
+\end{equation}
+We call such a block a crossing. Its location may depend on $y$.
+
+Both constructions below use $w_x(0)=1$ and
+\begin{equation}\label{weights}
+ \log w_x(\pm n)=\sum_{s=1}^n
+      \big(c_{j(s)}\sigma_{j(s)}(x)+d_{j(s)}^\pm\big),\qquad n\ge1 ,
+\end{equation}
+with $c_j>0$ and all three parameter sequences bounded. For $x=\tau y$ the difference
+$\log w_x(\pm n)-\log w_y(\pm n)$ is nondecreasing in $n$ beyond the
+last block with $k<m$. Its negative part is bounded uniformly by the
+finite prefix cost $2\sum_{s:\,k(j(s))<m} c_{j(s)}$, where $k(j)$ denotes
+the first entry of pair $j$. Thus the localization lemma applies with $D=D_m$.
+
+\pn{3 \quad Proof of Theorem A}
+Take $N_j=16^j$ for $j\ge1$ and $\beta=256$. Use \eqref{weights} with
+$c_j=\log\beta$ and $d_j^\pm=0$, so that
+\[
+     h_x(i)=\sum_{s=1}^{|i|}\sigma_{j(s)}(x),\qquad w_x(i)=\beta^{h_x(i)} .
+\]
+The function $h_x$ is $1$-Lipschitz on $\Z$. In Section~1 take
+$\lambda=\beta^{-1}$. Each weight is multiplication by
+$\beta^{h_x(n+1)-h_x(n)-1}$. Both possible values $1$ and $\beta^{-2}$
+occur on sets of positive measure, because each threshold separates two
+nonempty sets of digits. Thus the spectral projection $E_n$ at $1$ is
+nonzero and proper. These projections commute and
+\[
+   A_n=E_n+\beta^{-2}(I-E_n),\qquad
+   A_n^{-1}=E_n+\beta^2(I-E_n).
+\]
+In particular $\beta^{-2}I\le A_n\le I$. The formula
+$(T^{-1}f)_n=A_n^{-1}f_{n+1}$ holds for every vector. Testing vectors
+supported at one coordinate and summing squared norms over all
+coordinates gives $\|T\|=1$ and $\|T^{-1}\|=\beta^2$.
+
+Assume transitivity fails. Use Sections 1 and 2 to fix $x,y,F,b$ satisfying
+\eqref{norm} and infinitely many crossings \eqref{cross}. At a sufficiently late crossing
+write $L=N_{j-1}$, $M=N_j$. The prefix of length $L$ costs at most $2L$
+relative to either extreme slope, so
+\begin{align*}
+ h_x(i)&\ge |i|-2L,\qquad h_y(i)\le 2L-|i| &&(|i|\le M),\\
+ h_x(i)-h_y(i)&\ge 2M-4L &&(|i|\ge M).
+\end{align*}
+The second inequality persists past the block because all later sign
+differences are nonnegative.
+
+\shd{A product with exponentially small coefficients}
+Form $P(z)=\sum_{|i|\le M}F_i z^{i+M}$ and
+$Q(z)=\sum_{|l|\le M} b_l z^{l+M}$. For $d_p=[z^{p+2M}]PQ$, each retained
+pair $i+l=p$ satisfies $h_x(i)-h_y(-l)\ge |p|-4L$.
+By \eqref{cs}, $|d_p|\le\beta^{4L-|p|}$. By \eqref{norm}, $-d_p$ is
+the sum over the omitted pairs. For each of those, $|i|>M$ or $|-l|>M$.
+Apply the gap estimate at the outside index and the Lipschitz bound to
+the other function. The distance from $i$ to $-l$ is $|p|$. This gives
+$h_x(i)-h_y(-l)\ge 2M-4L-|p|$. A second use of \eqref{cs} yields
+\begin{equation}\label{small}
+ |d_p|\le\min\{\beta^{4L-|p|},\beta^{4L-2M+|p|}\}
+ \le \beta^{4L-M}\le 2^{-6M},\qquad L\le M/16 .
+\end{equation}
+
+\shd{A lower bound from one coefficient of each factor}
+For a nonzero polynomial $R(z)=a\prod_{j=1}^d(z-\alpha_j)$ let
+$\mathfrak m(R)=|a|\prod_j\max(1,|\alpha_j|)$. This functional is multiplicative.
+By expansion each coefficient has modulus at most $2^d\mathfrak m(R)$.
+Also $\mathfrak m(R)\le\max_{\T}|R|$. Indeed replace each factor with
+$|\alpha_j|<1$ by $1-\overline{\alpha_j}z$. The boundary modulus is unchanged
+and the new constant term has modulus $\mathfrak m(R)$, bounded by the boundary
+maximum.
+
+Fix $F_a b_d\ne0$. For all sufficiently large crossings, the two coefficients
+occur in $P,Q$. Since both degrees are at most $2M$, \eqref{small} implies
+\[
+  0<|F_a b_d|\le 2^{4M}\mathfrak m(PQ)
+  \le 2^{4M}\max_{\T}|PQ|\le (4M+1)2^{-2M}\longrightarrow0 .
+\]
+This contradiction proves Theorem A. \hfill$\square$
+
+\pn{4 \quad Proof of Theorem B}
+Use the same pairs and signs as in Section 2. This time take $N_0=0$ and
+\[
+ N_j=2^{2^j},\qquad c_j=\min\{\varepsilon,10^4/\log N_j\}
+ \quad(j\ge1),\qquad 0<\varepsilon\le1 .
+\]
+In \eqref{weights} set $d_j^+=-c_j$, $d_j^-=c_j$. Explicitly,
+\[
+ \log w_x(\pm n)=\sum_{s=1}^n c_{j(s)}(\sigma_{j(s)}(x)\mp1).
+\]
+Take $\lambda=1$ in Section~1. The forward increments of
+$\log w_x$ at the two edges joining $\pm(s-1)$ to $\pm s$, in increasing
+integer order, belong to $\{0,-2c_{j(s)}\}$. Consequently $T$ is a
+contraction, each $A_n$ lies between $\e^{-2\varepsilon}I$ and $I$, and both
+tails converge in norm to $I$. The asserted distance from $U_0$ follows
+by taking the supremum of the individual weight differences.
+
+\shd{4.1 \quad Strong stability and inverse powers}
+Almost surely $1\le x_k\le q_k-2$ for all sufficiently large $k$ since
+$\sum_k 2/q_k<\infty$. Such an $x$ has infinitely many blocks of each
+sign, and $c_j(N_j-N_{j-1})\to\infty$. Hence $w_x(n)\to0$ and
+$w_x(-n)\to\infty$ as $n\to\infty$. On a vector supported at one integer
+$i$, the multipliers for $T^n$ and $(T^*)^n$ are respectively
+$w_x(i+n)/w_x(i)$ and $w_x(i)/w_x(i-n)$. Both are bounded by one and tend
+to zero almost everywhere. Dominated convergence and density give strong
+stability of both powers, the class $C_{00}$ property.
+
+Put $c(s)=c_{j(s)}$ and $C_n=\sum_{s=1}^n c(s)$. At each radius $s$
+the two reflected edges have total logarithmic drop $2c(s)$.
+An interval of $n$ edges through the origin is contained in $[-n,n]$,
+so its drop is at most $2C_n$. On either half-line the same bound follows
+from monotonicity of $c(s)$. On the positive side the first $n$ edges
+can all have maximal drop simultaneously. Set the finitely many digits
+involved equal to zero, an event of positive measure. Testing the inverse
+power on a vector supported on this cylinder at coordinate $n$ gives
+\begin{equation}\label{cost}
+             \log\|T^{-n}\|=2C_n  \qquad(n\ge0).
+\end{equation}
+For $n+1$ in block $j$ we have $N_j\le(n+3)^2$ and $n+3\le N_j^2$,
+including the first block. Thus
+\[
+ \varepsilon/2\le c(n+1)\log(n+3)\le 20000.
+\]
+The increment of $C_n\log(n+2)$ is this middle term plus
+$C_n\log(1+1/(n+2))$, which lies between zero and one since $C_n\le n$.
+Summation and \eqref{cost} give both bounds of Theorem~B.
+The inverse therefore has spectral radius one. Contractivity of $T$
+places its spectrum on $\T$, and the diagonal unitaries
+$f_k\mapsto \e^{\mathrm i k t} f_k$ rotate the nonempty spectrum through
+arbitrary angles. Thus $\sigma(T)=\T$.
+
+\tagh{Centering the weight on a crossing.}
+Suppose transitivity fails and choose $x,y,F,b$ as before. Put $M=N_j$,
+$L=N_{j-1}$ and $c=c_j$ at a sufficiently late crossing. For $z=x,y$ define
+$g_z(i)=\log w_z(i)+ci$. On the crossing the outward increments of $g_x$
+and $g_y$ are $c$ and $-c$ on each half-line. Every later forward increment
+of either function lies in $[-c,c]$. On the central $2L$ edges its modulus
+is at most $2$. Thus
+\begin{align}
+ g_x(i)&\ge c|i|-4L,\quad g_y(i)\le -c|i|+4L &&(|i|\le M),\label{cin}\\
+ g_x(i)-g_y(i)&\ge 2cM-8L &&(|i|\ge M),\label{cout}\\
+ |g_z(i)-g_z(t)|&\le c|i-t|+6L &&(i,t\in\Z).\label{clip}
+\end{align}
+Here \eqref{cout} uses the monotonicity of the difference after the crossing.
+
+\shd{4.2 \quad Propagation on a thin annulus}
+For each crossing use the Laurent polynomials
+\[
+  P(z)=\sum_{|i|\le M} F_i\e^{-ci}z^i,\qquad
+  Q(z)=\sum_{|l|\le M} b_l\e^{-cl}z^l .
+\]
+The factor $\e^{-c(i+l)}$ is constant on $i+l=p$. In the convolution the
+conversion from the weighted absolute values in \eqref{cs} to the new ones
+is exactly $\exp(-g_x(i)+g_y(-l))$. Thus the calculation in Section 3,
+now using \eqref{cin}--\eqref{clip}, gives
+\[
+ \abs{[z^p]PQ}\le
+ \min\{\exp(8L-c|p|),\exp(14L-2cM+c|p|)\}
+ \le\exp(16L-cM).
+\]
+In detail, when one index is outside the cut, use \eqref{cout} there and
+\eqref{clip} over distance $|i-(-l)|=|p|$. For the retained indices use
+$|i|+|l|\ge|p|$. The absolute convergence in \eqref{norm} justifies the split.
+
+On $\mathcal A=\{z:\e^{-c/2}<|z|<\e^{c/2}\}$, \eqref{cin} implies
+\[
+   \log |P|,\ \log |Q|\le U_*:=4L+\log(2M+1).
+\]
+Indeed the centered coefficients are bounded by $\exp(4L-c|i|)$ and
+$\exp(4L-c|l|)$ respectively. Each polynomial has a point on $\T$ with
+modulus at least a fixed $\delta\in(0,1]$, possibly at different points.
+To see this, use one fixed nonzero Laurent coefficient in each and integrate
+on $\T$ to extract it. The two centering factors at fixed indices tend to one.
+
+
+\tagh{A rotation estimate.}Let $r=|q-d|$ and suppose $f$ is holomorphic
+on a neighborhood of the closed disk $\overline D(q,r)$, with
+$|f|\le\e^U$ there and $|f(q)|\ge\e^{U-K}$ for $K\ge0$. Then some $q'$
+in that disk satisfies
+\begin{equation}\label{rot}
+        |q'-d|\le r/2,\qquad |f(q')|\ge\e^{U-7K}.
+\end{equation}
+When $r>0$, apply the maximum modulus principle to
+$\prod_{j=-3}^3 f(q+\e^{\mathrm i j}z)$ on $|z|\le r$. At a point on
+the boundary where the product is at least as large in modulus as at
+zero, every factor is at least $\e^{U-7K}$ in modulus. Among the seven
+rotations one is within half a radian of the direction of $d-q$, since
+the successive angular gaps are at most one. The corresponding point
+gives \eqref{rot}. For $r=0$ take $q'=q$.
+
+\tagh{A disk estimate.}Suppose that $f$ is holomorphic near
+$\overline D(d,R)$, $R>0$, that $|f|\le\e^U$ there and that
+$|f(q)|\ge\e^{U-K}$ for $|q-d|\le R/2$. Write $\mathcal M$ for
+normalized angular average on its boundary. Then
+\begin{equation}\label{mean}
+                 \mathcal M\log|f|\ge U-4K .
+\end{equation}
+Indeed, apply the Poisson--Jensen inequality at $q$ to $\log|f|$.
+The Poisson kernel relative to normalized angular measure is at least
+$1/4$, and $U-\log|f|$ is nonnegative. Its average is therefore at
+most $4K$. Isolated boundary zeros have integrable logarithms and do
+not affect the estimate. In particular, if $|f(q)|\ge\e^{-B}$ and
+$g$ is holomorphic near the same disk with $|fg|\le\e^L$, then
+\begin{equation}\label{division}
+                 |g(d)|\le \exp(L+3U+4B).
+\end{equation}
+This follows by subtracting \eqref{mean} with $K=U+B$ from the upper
+bound for $\mathcal M\log|fg|$ and using the submean inequality at $d$.
+The conclusion is immediate if $g(d)=0$.
+
+\tagh{Moving the lower bounds to a common circle.}For each of $P,Q$
+follow the shorter arc from its good point to $1$ in
+$h=\lceil112/c\rceil$ equal steps. Each step has length at most
+$\pi/h<c/32$. Starting with $K=U_*+|\log\delta|$, maintain a point
+within $c/32$ of the current stop. Its distance to the next stop is
+at most $c/16$, so the disk used in \eqref{rot} lies within distance
+$c/8$ of $\T$, hence in $\mathcal A$. Applying \eqref{rot} with the
+next stop as $d$ restores the distance bound and multiplies the loss
+by seven. Since $7^h\le\e^{230/c}$, each polynomial has a point
+within $c/32$ of $1$ with log modulus at least
+$U_*-\e^{230/c}(U_*+|\log\delta|)$.
+
+Apply \eqref{mean} twice on the circle of center $1$ and radius $c/16$.
+There $|\log|z||\le c/8$. All exponents in the product have modulus
+at most $2M$. The two lower bounds and the coefficient estimate yield
+\[
+ 2U_*-8\e^{230/c}(U_*+|\log\delta|)
+ \le \mathcal M\log|PQ|
+ \le \log(4M+1)+16L-\tfrac34cM.
+\]
+Along sufficiently late crossings, $L=\sqrt M$, $c=10^4/\log M$ and
+$\e^{230/c}=M^{0.023}$. Dividing by $M/\log M$, the left bound tends to
+zero and the right bound tends to $-7500$. This contradiction proves
+Theorem~B. \hfill$\square$
+
+\pn{5 \quad An example from interpolated weights}
+
+In this example the commuting positive weights converge in norm to $I$.
+The shift $T$ has spectrum $\T$, both $T^n$ and $(T^*)^n$ converge
+strongly to zero, and the inverse powers satisfy
+\[
+   \log\|T^{-n}\|\sim d(n),\qquad d(n)=\frac{n}{\log(n+2)} .
+\]
+For transitivity we use one consequence of Esterle and Volberg. The Lean
+proof takes that consequence as an explicit hypothesis only for this last
+assertion. The construction, the estimates above and the analytic implication
+in Section~5.4 are unconditional.
+
+\shd{5.1 \quad Construction and power bounds}
+Give $Y=(\mathbb R/\Z)^{\mathbb N_0}$ normalized Haar measure $\nu$.
+Write $x_j$ for twice the representative in $[0,1)$ of coordinate $j$ of $x$,
+minus one. These digits have the product of the uniform laws on $[-1,1)$.
+The fiber $L^2(Y,\nu)$ is separable by second countability and infinite
+dimensional, for instance by the orthogonal coordinate functions.
+
+Interpolate the values $g_x(2^j)=10^{-3}2^{j/2}x_j$ affinely between successive
+nodes and extend constantly on $[0,1]$. Put $a_x(0)=0$ and
+\[
+ a_x(n)=n^{0.97}\exp(g_x(\log n))\quad(n\ge1),\qquad
+ w_x(-n)=\e^{a_x(n)},\quad w_x(n)=\e^{-d(n)}\quad(n\ge0).
+\]
+These functions of $x$ are measurable. The absolute slope of $g_x$ on
+$[2^j,2^{j+1}]$ is at most $10^{-3}(1+\sqrt2)2^{-j/2}$. The pieces agree
+at the nodes, so $0.02$ is a global Lipschitz constant. Hence
+\begin{equation}\label{power}
+ \left(\frac mn\right)^{0.95}
+ \le \frac{a_x(m)}{a_x(n)}
+ \le \left(\frac mn\right)^{0.99}
+ \qquad (1\le n\le m).
+\end{equation}
+In particular $\e^{-0.001}n^{0.95}\le a_x(n)\le \e^{0.001}n^{0.99}$ for
+$n\ge1$.
+
+A profile is a nondecreasing subadditive sequence $u$ on the nonnegative
+integers with $u(0)=0$, $u(1)\le2$, $u(n)\to\infty$ and
+\[
+   u(n+1)-u(n)\le u(n)/n\longrightarrow 0\qquad(n\ge1).
+\]
+Both $a_x$ and $d$ are profiles. Indeed $d$ is increasing since
+$\log(s+2)>s/(s+2)$ for $s\ge1$, and the ratios $u(n)/n$ decrease
+for both sequences. Applying this ratio inequality separately to the two
+summands proves subadditivity. Comparing $n+1$ with $n$ gives the increment
+bound. For $a_x$ the bound tends to zero uniformly in $x$.
+
+On $\ell^2(\Z,L^2(Y,\nu))$ take the right shift with multiplication weights
+$A_i=M_{w_x(i+1)/w_x(i)}$. They commute and satisfy
+$\e^{-2}I\le A_i\le I$ and $\|A_i-I\|\to0$ at both ends. The inverse
+is the left shift with reciprocal weights on the same edges.
+For $n\ge0$ and every $i$, subadditivity on each side of zero gives
+\[
+ \frac{w_x(i)}{w_x(i+n)}\le \exp(a_x(n)+d(n)).
+\]
+This is the multiplier of $T^{-n}$ from $i+n$ to $i$, and for $i=0$
+it equals $\e^{d(n)}$. Thus
+\[
+ d(n)\le\log\|T^{-n}\|\le d(n)+2n^{0.99}.
+\]
+Since $n^{0.99}=o(d(n))$, the asserted asymptotic follows. Contractivity,
+subexponential inverse growth and rotation covariance give $\sigma(T)=\T$.
+On a vector supported at $i$, the multipliers for $T^n$ and $(T^*)^n$
+are $w_x(i+n)/w_x(i)$ and $w_x(i)/w_x(i-n)$, respectively. Both tend to
+zero and are bounded by one. Dominated convergence and density of finite
+sequences prove strong convergence of both powers to zero.
+
+\shd{5.2 \quad Raising the late digits}
+Suppose that the commutant fails to be transitive and take the sets $A,B$
+from Section~1. Let $\delta_j=(j+2)^{-2}$ and regard $\delta$ as an element
+of $Y$. Let $G$ be the countable dense subgroup of finitely supported
+rational translations. The union
+\[
+ \bigcup_{s\in \delta+G}\{y\in Y\mid s+y\in A\}
+\]
+has positive measure and is $G$-invariant, hence conull by the translation
+argument of Section~2. The probability that adding $\delta_j$ wraps the
+$j$th representative around zero is $\delta_j$. By Borel--Cantelli only
+finitely many such events occur almost surely. Countability now yields
+one $s\in\delta+G$ and one $m$ such that $\tau y=s+y$ satisfies
+\[
+ \nu(B\cap D\cap\tau^{-1}A)>0,\qquad
+ D=\{y\mid (\tau y)_j=y_j+2\delta_j\ \text{for all } j\ge m\}.
+\]
+Here the equality is in real digits. The translation preserves Haar measure.
+
+For $y\in D$ and $x=\tau y$, the node differences
+\[
+   g_x(2^j)-g_y(2^j)=2\cdot10^{-3}2^{j/2}\delta_j
+   \qquad(j\ge m)
+\]
+are positive and tend to infinity. Affine interpolation gives
+$a_x(n)\ge a_y(n)$ when $\log n\ge 2^m$, and $a_x(n)/a_y(n)\to\infty$.
+For smaller $n$ use $a_y(n)\le2n$. Thus
+$w_y(i)\le\exp(2\exp(2^m))w_x(i)$ uniformly on $D$. Section~1 supplies
+a pair $x,y$ and nonzero $F,b$ satisfying \eqref{norm}. With $a=a_y$,
+the first norm in \eqref{norm} gives
+\begin{equation}\label{interp-decay}
+  |F_n|\le \e^{d(n)},\qquad
+  |F_{-n}|\le\exp(C_p-p\,a(n))\quad(n\ge0,\ p>0).
+\end{equation}
+Indeed $a_x(n)\ge p\,a(n)$ eventually for each fixed $p$, and the
+constant $C_p$ absorbs the remaining terms.
+
+\shd{5.3 \quad The external input and its hypotheses}
+Set $v(i)=1/w_y(-i)$, so $v(n)=\e^{-a(n)}$ and $v(-n)=\e^{d(n)}$
+for $n\ge0$. Multiplication by $v$ maps $\ell^2(v)$ unitarily onto
+ordinary $\ell^2(\Z)$, taking the right translation to the shift $S_v$
+with weights $v(i+1)/v(i)$. Use the latter coordinates throughout. Define
+\[
+ M=\left\{\xi\in\ell^2(\Z)\ \middle|\
+     \sum_{i\in\Z} F_{k-i}\frac{\xi_i}{v(i)}=0
+     \ \text{for every }k\in\Z\right\}.
+\]
+For each fixed $k$ the comparison in Section~5.2 and bounded adjacent
+ratios imply $1/v(i)=w_y(-i)\le C(k)w_x(k-i)$. By \eqref{norm},
+$(F_{k-i}/v(i))_i\in\ell^2$. All sums converge absolutely and define
+continuous constraints, so $M$ is closed. It contains the nonzero vector
+$(b_i v(i))_i$ by both the second norm and the convolution in \eqref{norm}.
+It excludes the point mass at zero since $F\ne0$. Reindexing gives
+invariance under both $S_v$ and $S_v^{-1}$.
+
+We use the translation-invariant case of
+\cite[Theorem~5.8, p.~214]{EV}. For the weights satisfying the conditions
+below, that theorem generates a closed translation-invariant subspace by
+translates of its part supported on the nonnegative integers. We need only
+that this part is nonzero when the subspace is nonzero and proper.
+Multiplication by $v$ preserves support, so this consequence holds in our
+coordinates.
+
+First $v$ belongs to the class $\mathcal S$ of that paper. Interchanging
+the two profiles in Section~5.1 gives a bounded invertible contraction
+$S_v$ with
+$d(n)\le\log\|S_v^{-n}\|\le d(n)+a(n)$, using $i=-n$ for the lower
+bound. It has circle spectrum by the same argument. The remaining
+conditions hold with both exponents equal to $2$.
+
+\tagh{(i)}The series $\sum_{n\ge1}\log v(-n)/n^2$ diverges. Its terms
+$1/(n\log(n+2))$ dominate the successive increments of $\log\log(n+2)$.
+
+\tagh{(ii)}The sequence $(\log v(-n))(\log n)^2/n=(\log n)^2/\log(n+2)$
+is nondecreasing for $n\ge1$. Both $\log n$ and
+$\log n/\log(n+2)$ increase, since $\log(n+2)-\log n$ decreases.
+
+\tagh{(iii)}For $\alpha=2>3/2$, the sequence $v(-n)/n^\alpha$ is
+eventually log-concave. Indeed, writing $\ell=\log(s+2)$,
+\[
+  \frac{\dd^2}{\dd s^2}\bigl(s/\ell-2\log s\bigr)
+  =\frac{2s-(s+4)\ell}{(s+2)^2\ell^3}+\frac{2}{s^2}\le0
+\]
+once $s\ge2$, $\ell\ge4$ and $\ell^3\le s/8$.
+
+\tagh{(iv)}Subadditivity gives an exact maximum at $k=0$ in the
+positive-side quotient. Thus the ratio used just before the cited theorem is
+\[
+  \frac{\log\bigl(\sup_{k\ge0}v(k)/v(n+k)\bigr)}{\log v(-n)}
+   =\frac{a(n)}{d(n)}\longrightarrow 0 ,
+\]
+below the required upper limit $1/200$.
+
+Apply this consequence to $M$ and choose a nonzero $\xi\in M$ supported
+on the nonnegative integers. Put $h_j=\xi_j/v(j)$ for $j\ge0$. Then
+for some $C\ge0$,
+\begin{equation}\label{interp-h}
+ h\ne0,\qquad |h_j|\le\exp(C+a(j)),\qquad
+ \sum_{j\ge0}h_jF_{k-j}=0\quad(k\in\Z).
+\end{equation}
+This is the only use of the external input.
+
+\shd{5.4 \quad Analytic truncation with zeros allowed}
+We show directly that \eqref{interp-decay} and \eqref{interp-h} imply
+$F=0$. The proof works for any $a$ with $a(0)=0$, $a(1)\ge1/2$ and
+the relative bounds \eqref{power}. These imply subadditivity as above,
+$a(n)\ge\sqrt n/2$ and $a(n)=o(n)$. An extra constant factor in the
+positive-index bound of \eqref{interp-decay} is harmless.
+
+\tagh{A discrete scale.}For $t>0$ set
+$\Lambda(t)=\sup_{j\ge0}(a(j)-tj/32)$, finite by sublinearity.
+We use
+\begin{equation}\label{scale}
+ \frac1{4t}\le\Lambda(t),\qquad
+ 2^{17}\Lambda(2t)\le\Lambda(t),\qquad
+ \Lambda\bigl(a(N)/N\bigr)\le32^{100}a(N)
+\end{equation}
+for $0<t\le1$ and $N\ge1$. For the first bound take
+$j=\lceil1/t\rceil^2$ and use $\lceil1/t\rceil\le2/t$.
+For the second, $a(2^{18}j)\ge 2^{17}a(j)$ by \eqref{power}, and
+the linear penalties scale exactly. For the last, put $J=32^{100}N$.
+Then $a(J)\le32^{99}a(N)$, which bounds all $a(j)$ for $j\le J$.
+For $j>J$ the decreasing ratio gives $a(j)/j\le a(N)/(32N)$.
+
+Consequently if $|c_j|\le\exp(D+a(j))$ for any real $D$, then
+\begin{equation}\label{interp-series}
+ \left|\sum_{j\ge0}c_j z^j\right|\le\exp(D+200\Lambda(t))
+ \qquad (|z|\le1-t/8,\ 0<t\le1).
+\end{equation}
+Indeed $1-t/8\le \e^{-t/32}(1-t/16)$, so the sum of absolute values
+is at most $\exp(D+\Lambda(t))16/t$. Use $16/t\le64\Lambda(t)\le
+\exp(199\Lambda(t))$.
+
+\tagh{Finding a lower bound.}Write $h(z)=\sum_{j\ge0}h_jz^j$, a nonzero
+analytic function in the open unit disk $\D$. For $|\zeta|=1$ put $z_t=(1-t)\zeta$.
+We claim that a constant $K\ge0$ independent of $t$ and $\zeta$ gives
+\begin{equation}\label{interp-good}
+ \exists q,\qquad |q-z_t|\le t/8,\qquad
+ |h(q)|\ge\e^{-K\Lambda(t)}
+ \qquad (0<t\le1/2).
+\end{equation}
+For $1/4\le t\le1/2$ a fixed lower bound $\e^{-B_0}$ suffices.
+Indeed every point of $\{|z|\le3/4\}$ lies in some open disk of radius
+$1/32$ about a point where $h$ is nonzero, by the identity theorem.
+Take a finite subcover and then $B_0\ge0$ large enough for its centers.
+
+Suppose $0<t\le1/4$ and $|h|\ge\e^{-B}$ at some point within $t/4$
+of $z_{2t}$, where $B\ge0$. Put $U=C+200\Lambda(t)$.
+Apply the rotation estimate of Section~4.2 four times, first targeting
+$z_{3t/2}$ and then targeting $z_t$ three times. The successive distances
+to the targets are at most
+\[
+      3t/8,\qquad 7t/16,\qquad 7t/32,\qquad 7t/64 .
+\]
+Indeed, starting within $r$ of $z_x$ and targeting $z_y$ with $y\le x$,
+we use a disk of radius at most $x-y+r$ and obtain an error at most
+$(x-y+r)/2$. The disk lies in $|z|\le1-y+2r\le1-t/8$ in all four
+applications. By \eqref{interp-series} the upper bound is $\e^U$
+throughout. Starting with deficit $U+B$ from this upper bound, we end
+with $|h|\ge\exp(U-7^4(U+B))$ within $t/8$ of $z_t$.
+By \eqref{scale}, the choice $K=4B_0+20000C+10^6$ gives
+\[
+  2401\bigl(C+200\Lambda(t)+K\Lambda(2t)\bigr)\le K\Lambda(t).
+\]
+Starting at a dyadic multiple of $t$ in $[1/4,1/2]$ and halving proves
+\eqref{interp-good}.
+
+\tagh{Truncation.}For $N\ge1$ set $H_N(z)=\sum_{j\ge0}F_{j-N}z^j$,
+analytic in $\D$ since $d(j)=o(j)$. At $k=j-N$, split the convolution
+in \eqref{interp-h} after index $j$. For every $p>0$ this gives
+\[
+ \begin{aligned}
+ {}[z^j](hH_N)&=-\sum_{m\ge1}h_{j+m}F_{-N-m},\\
+ \big|[z^j](hH_N)\big|&\le\exp(D_p-p\,a(N)+a(j)).
+ \end{aligned}
+\]
+Indeed use the exponent $p+2$ in \eqref{interp-decay} and the inequalities
+$a(j+m)\le a(j)+a(m)$ and $(p+2)a(N+m)\ge p\,a(N)+2a(m)$.
+The remaining series $\sum_{m\ge1}\e^{-a(m)}$ converges. Hence $D_p$
+is independent of $j,N$.
+
+For $0<t\le1/4$ the closed disk about $z_t$ of radius $t/4$ lies in
+$|z|\le1-t/8$. On it \eqref{interp-series} bounds $|hH_N|$ by
+$\exp(D_p-p\,a(N)+200\Lambda(t))$ and $|h|$ by $\e^U$.
+The point in \eqref{interp-good} lies within half the disk radius.
+The disk estimate \eqref{division} therefore gives
+\[
+ |H_N(z_t)|\le
+ \exp\bigl(D_p+3C-p\,a(N)+(800+4K)\Lambda(t)\bigr).
+\]
+In particular no condition on the zeros of $h$ is needed.
+
+Take $t=a(N)/N$ and $K_1=(800+4K)32^{100}$. For fixed $k\in\Z$
+and all large $N$, we have $0<t\le1/4$, $0\le N+k\le2N$ and
+$-(N+k)\log(1-t)\le3a(N)$ since $-\log(1-t)\le3t/2$.
+By \eqref{scale} and Cauchy's estimate at degree $N+k$,
+\[
+ |F_k|\le\exp\bigl(D_p+3C+(K_1+3-p)a(N)\bigr).
+\]
+Fix $p=K_1+4$ and let $N\to\infty$. Every $F_k$ vanishes, contradicting
+\eqref{norm}. This proves transitivity for the interpolated shift using
+the input of Section~5.3. \hfill$\square$
+
+\pn{6 \quad Nonscalar strong limits}
+
+\shd{6.1 \quad A criterion for powers of a bounded operator}
+\tagh{Proposition.}Let $V$ be a bounded operator on a complex Hilbert space
+and let $n_j$ be integers tending to infinity. Discard a finite prefix so that $n_j>0$. If
+\[
+  X_j=|V^{n_j}|^{1/n_j}\longrightarrow X
+  \quad\text{strongly}
+\]
+and $X$ is nonscalar, then $V$ has a nonzero proper closed hyperinvariant
+subspace.
+
+\tagh{Proof.}The operators $X_j$ are positive and
+$\|X_j\|=\|V^{n_j}\|^{1/n_j}\le\|V\|$, so $0\le X\le\|V\|I$.
+For each $D\in\{V\}'$ and $n=n_j$ we have
+\[
+ \|X_j^n Dv\|=\|V^n Dv\|=\|D V^n v\|
+ \le \|D\|\,\|X_j^n v\|.
+\]
+Here we used $\||A|v\|=\|Av\|$, valid also when $A$ has a kernel.
+
+Since $X$ is self-adjoint and nonscalar, its spectrum contains two points
+$s<t$. Choose $s<a<b<t$ and define the continuous functions
+\[
+ \varphi(r)=\min\{1,\max\{0,a-r\}\},\qquad
+ \psi(r)=\min\{1,\max\{0,r-b\}\}.
+\]
+Both $\varphi(X)$ and $\psi(X)$ are nonzero by the continuous functional
+calculus. For every positive operator $Y$ and integer $n\ge1$,
+\[
+ \|Y^n\varphi(Y)v\|\le a^n\|v\|,\qquad
+ b^n\|\psi(Y)v\|\le\|Y^n v\|.
+\]
+Indeed $r^n\varphi(r)\le a^n$ for $r\ge0$. For the second inequality the
+continuous function $q(r)=\psi(r)(b/\max\{b,r\})^n$ takes values in
+$[0,1]$ and satisfies $q(r)r^n=b^n\psi(r)$. Thus
+\[
+ \|\psi(X_j)D\varphi(X_j)\|\le \|D\|(a/b)^{n_j}\longrightarrow0.
+\]
+Uniform polynomial approximation on $[0,\|V\|]$ gives strong convergence
+of each continuous function of $X_j$ to the same function of $X$.
+Products of uniformly bounded strongly convergent sequences converge
+strongly to the product of the limits. Hence
+$\psi(X)D\varphi(X)=0$ for every $D\in\{V\}'$.
+
+Choose nonzero $f=\varphi(X)v$ and $u=\psi(X)w$. Then
+$\la Df,u\ra=0$ for every $D\in\{V\}'$. The closure of $\{V\}'f$
+contains $f$, lies in $u^\perp$ and is invariant under $\{V\}'$.
+\hfill$\square$
+
+\shd{6.2 \quad Limits on the whole shift space}
+Allow either direction $d\in\{-1,1\}$ and write
+\[
+ (T\xi)_{i+d}=W_i\xi_i,\qquad cI\le W_i\le CI,\qquad 0<c\le C.
+\]
+Assume the weights commute pairwise and $W_{kd}\to L$ strongly as
+$k\to+\infty$. Then $cI\le L\le CI$ and on $\ell^2(\Z,\HH)$ we have
+\[
+ |T^m|^{1/m}\longrightarrow I\otimes L
+ \quad\text{strongly},\qquad ((I\otimes L)\xi)_i=L\xi_i.
+\]
+
+To prove this, let $J_i$ embed the fiber at coordinate $i$ and put
+\[
+ G_{i,m}=\exp\left(\frac1m\sum_{r=0}^{m-1}\log W_{i+rd}\right)
+ \qquad(m\ge1).
+\]
+The logarithms commute, so $G_{i,m}$ is positive and
+$G_{i,m}^m=W_{i+(m-1)d}\cdots W_i$. It follows that
+$T^mJ_i=J_{i+md}G_{i,m}^m$. Distinct input coordinates have orthogonal
+images, whence
+\[
+ (T^m)^*T^m J_i=J_iG_{i,m}^{2m},\qquad
+ |T^m|^{1/m}J_i=J_iG_{i,m}.
+\]
+The second identity follows from the first by applying the function
+$r\mapsto r^{1/(2m)}$ to both positive operators. The intertwining
+identity passes from polynomials to continuous functions by uniform
+approximation on a compact interval containing both spectra.
+
+For fixed $i$, $W_{i+rd}\to L$ strongly as $r\to\infty$.
+Continuity of the logarithm on $[c,C]$ gives strong convergence of the
+logarithms to $\log L$. Their Ces\`aro means have the same strong limit
+and spectra in $[\log c,\log C]$. Applying the exponential gives
+$G_{i,m}\to L$ strongly. This proves the asserted convergence on finitely
+supported vectors, and the bound $\||T^m|^{1/m}\|\le\|T\|$ extends it
+by density to the entire Hilbert space.
+
+A nonscalar $L$ makes $I\otimes L$ nonscalar, so the proposition applies.
+For the right shift of the introduction this covers a nonscalar limit of
+$A_i$ at $+\infty$. A nonscalar limit at $-\infty$ works as well, since
+$(T^*\xi)_{i-1}=A_{i-1}\xi_i$. Apply the result for $d=-1$ to $T^*$
+and take the orthogonal complement of the resulting subspace. Indeed
+$D\in\{T\}'$ implies $D^*\in\{T^*\}'$.
+
+\shd{6.3 \quad The question of Hamid and Pearcy}
+The preceding criterion answers the question of Hamid and Pearcy
+\cite[Definitions~2.1--2.2 and Problem~4.4]{HP} affirmatively.
+On an infinite-dimensional separable complex Hilbert space $\HH$, let
+$(P_i)_{i\in\Z}$ be pairwise commuting positive operators with
+$\sigma(P_i)\subseteq[\theta,1]$ for a fixed $0<\theta<1$. The hypotheses
+on the two strong limits $L_\pm=\lim_{k\to\infty}P_{\pm k}$ are
+\[
+ \sigma(L_\pm)=[\theta,1],\qquad
+ \sigma_{\mathrm p}(L_\pm)\subseteq(\theta,1),
+\]
+where $\sigma_{\mathrm p}$ denotes the point spectrum.
+In their matrix the diagonal acts first, followed by the unweighted left
+shift. With weights indexed by the input coordinate this gives
+\[
+ (T\xi)_{i-1}=W_i\xi_i,\qquad
+ W_i=\begin{cases}
+   P_i & i<0,\\
+   I & i=0,1,\\
+   P_{i-1} & i\ge2.
+ \end{cases}
+\]
+Thus $\theta I\le W_i\le I$ and $W_{-k}=P_{-k}$ for $k\ge1$.
+Section~6.2 gives the strong limit $I\otimes L_-$ for the roots of
+the moduli of the powers of $T$. The distinct spectral values $\theta$
+and $1$ make $L_-$ nonscalar. This argument uses only the negative
+limit and requires no restriction on its eigenvalues.
+
+Finally, if $U$ is a unitary from $\HH$ onto $\ell^2(\Z,\HH)$ with
+$US=TU$, then $U\{S\}'U^*=\{T\}'$. The inverse image under $U$ of the
+subspace obtained for $T$ is a nontrivial closed hyperinvariant subspace
+for $S$.
+
+Another deduction for these commuting weights is given in
+\cite[\S8]{Xu3} using Ji and Yang \cite[Proposition~3.4]{JY}.
+It selects a fixed vector of slow growth along a subsequence to compare
+with the quadratic forms of the roots at a second vector. In Section~6.1
+the low spectral cutoff varies with the power, so no such selection is
+needed. The limits in Theorem~B and Section~5 are scalar. Theorem~A
+exhibits a different obstruction, as we now show.
+
+\pn{7 \quad Midpoint projections and compact operators}
+
+We return to the shift of Theorem~A. The same sequence of projections
+shows that neither tail of the weights converges on any nonzero vector
+and that the fiber algebra in \cite[Remark~17]{Xu} contains no nonzero
+compact operator. We then pass from the fiber to the full commutant.
+
+\shd{7.1 \quad Half-period translations}
+Let $j_k$ index the threshold $(k,q_k/2)$ and put
+\[
+ L_k=N_{j_k-1},\qquad M_k=N_{j_k},\qquad
+ H_k=\{x\in X\mid x_k\ge 2^k\},\qquad P_k=M_{\bn_{H_k}}.
+\]
+The indices $j_k$ are distinct, so $j_k\to\infty$ even for an arbitrary
+enumeration of the thresholds. On the first positive edge of this block,
+the height increases precisely on $H_k$. Thus $E_{L_k}=P_k$.
+
+Let $t_k\in X$ have $k$th coordinate $2^k$ and all other coordinates
+zero. Translation by $t_k$ interchanges $H_k$ and its complement.
+The unitaries $U_kv(x)=v(x+t_k)$ satisfy
+$U_kP_k=(I-P_k)U_k$ and converge strongly to $I$, since $t_k\to0$
+in the product topology and translations act continuously on $L^2(X)$.
+For fixed $u,v\in\HH$, contractivity of $I-P_k$ gives
+\[
+ \la u,P_kv\ra
+ =\la U_ku,(I-P_k)U_kv\ra
+ =\la u,v\ra-\la u,P_kv\ra+o(1).
+\]
+Hence $P_k\to I/2$ in the weak operator topology.
+
+If $A_nv$ converged in norm as $n\to+\infty$, then
+$P_kv=(A_{L_k}v-\beta^{-2}v)/(1-\beta^{-2})$ would converge in norm
+to its weak limit $v/2$. But
+$\|P_kv\|^2=\la v,P_kv\ra\to\|v\|^2/2$, which forces $v=0$.
+Since $h_x$ is even, reflection reverses the sign of each height
+increment. The two weight values therefore interchange, giving
+$A_{-n-1}=(1+\beta^{-2})I-A_n$. The same conclusion holds as
+$n\to-\infty$.
+
+\shd{7.2 \quad Compact operators in the fiber algebra}
+Define $W_0=I$ and $W_{n+1}=A_nW_n$ for $n\in\Z$. Then $W_n$ is
+multiplication by $\beta^{h_x(n)-n}$. For each fixed $n$, both this
+function and its reciprocal are bounded by $\beta^{2|n|}$. Consider
+\[
+ K_B=\sup_{n\in\Z}\|W_nBW_n^{-1}\|,\qquad
+ \mathfrak B_0=\{B\in\B(\HH)\mid K_B<\infty\}.
+\]
+Fix $B\in\mathfrak B_0$ and abbreviate $L=L_k$, $M=M_k$.
+The last $M-L$ signs contributing to $h_x(M)$ are all $+1$ on $H_k$
+and all $-1$ off $H_k$. Thus $h_x(M)\ge M-2L$ on $H_k$ and
+$h_x(M)\le 2L-M$ on its complement. In particular,
+\[
+ \|P_kW_M^{-1}\|\le\beta^{2L},\qquad
+ \|W_M(I-P_k)\|\le\beta^{2L-2M}.
+\]
+Inserting the conjugate at $M$ yields
+\begin{align*}
+ \|P_kB(I-P_k)\|
+ &=\|(P_kW_M^{-1})(W_MBW_M^{-1})(W_M(I-P_k))\|\\
+ &\le K_B\beta^{4L-2M}\longrightarrow0,
+\end{align*}
+since $16L\le M$ and $M\to\infty$.
+
+Suppose $B$ is compact. For fixed $v\in\HH$, take a subsequence along
+which $B(I-P_k)v$ converges in norm to some $w$. Its weak limit gives
+$w=Bv/2$. Along this subsequence,
+\[
+ \|P_kw\|\le\|w-B(I-P_k)v\|+\|P_kB(I-P_k)\|\,\|v\|\longrightarrow0.
+\]
+Yet $P_kw$ converges weakly to $w/2$. Thus $w=0$ and $Bv=0$.
+This proves that every compact member of $\mathfrak B_0$ vanishes.
+
+\shd{7.3 \quad Compact operators in the commutant}
+Write $\mathcal C=\{T\}'$. Let $J_j$ insert a vector at coordinate $j$
+and $\pi_i$ read coordinate $i$. For $D\in\mathcal C$ put
+$D_{i,j}=\pi_iDJ_j$. The identity $DT=TD$ gives
+$D_{i+1,j+1}A_j=A_iD_{i,j}$. On the diagonal, invertibility propagates
+this relation in both directions, so
+\[
+ W_nD_{0,0}W_n^{-1}=D_{n,n},\qquad \|D_{n,n}\|\le\|D\|.
+\]
+Consequently $D_{0,0}\in\mathfrak B_0$. If $D$ is compact, then
+$D_{0,0}$ is compact as well, hence zero by Section~7.2.
+
+Fix $e=J_0v$ with $v\ne0$. For each compact $D\in\mathcal C$ and
+every $C\in\mathcal C$, the operator $CD$ is again a compact member
+of $\mathcal C$. Thus $\pi_0CDe=(CD)_{0,0}v=0$. The orbit
+$\mathcal C De$ lies in the proper closed subspace $\ker\pi_0$.
+By Theorem~A this forces $De=0$ for every compact
+$D\in\mathcal C$. Applying this conclusion to $DC$ gives $DCe=0$
+for all $C\in\mathcal C$. The density of $\mathcal C e$ now gives
+$D=0$. Since every bounded finite-rank operator is compact, both
+exclusions also hold for finite rank. \hfill$\square$
+
+
+\pn{Formalization and scope}
+Lean checks Theorem~A and Section~7 on one witness, Theorem~B on a
+separate family, and all three results of Section~6. In Section~5 the
+construction, power estimates, spectrum, stability, weight tests and
+analytic truncation are formalized. Only the final transitivity implication
+assumes the analytic-vector consequence of \cite[Theorem~5.8]{EV}.
+In Sections~2--4 the Lean indices for block $j$ and step $s$ are $j-1$
+and $s-1$.
+
+\smallskip
+\noindent\emph{Disclosure.} OpenAI models including Codex were used
+extensively for the proofs, manuscript and Lean code. No independent human
+verification is claimed. Lean checks the formal statements.
+
+\smallskip
+\noindent\emph{License.} Original text and proof code
+\textcopyright\ 2026 Jianuo Xu,
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Third-party material retains its own terms.
+
+\begingroup
+\small
+\renewcommand{\refname}{\color{ink}References}
+\begin{thebibliography}{OAI}
+\setlength{\itemsep}{2pt}
+\bibitem[A]{Atzmon}
+A.~Atzmon,
+\href{https://jot.theta.ro/jot/archive/1984-011-001/1984-011-001-001.pdf}{On the existence of hyperinvariant subspaces},
+\emph{J. Operator Theory} \textbf{11} (1984), 3--40.
+\bibitem[EV]{EV}
+J. Esterle and A. Volberg,
+\href{https://www.numdam.org/article/ASENS_2002_4_35_2_185_0.pdf}{Asymptotically holomorphic functions and translation invariant subspaces of weighted Hilbert spaces of sequences},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{35} (2002), 185--230.
+\bibitem[HS]{HS}
+U.~Haagerup and H.~Schultz,
+\href{https://arxiv.org/abs/math/0611256v1}{Invariant subspaces for operators in a general $\mathrm{II}_1$-factor},
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{109} (2009),
+\href{https://doi.org/10.1007/s10240-009-0018-7}{19--111}.
+\bibitem[HP]{HP}
+S. M. Hamid and C. Pearcy,
+\href{https://acta.hu/download.phtml?id=2912}{Hyperinvariant subspaces for some operator-weighted bilateral shifts},
+\emph{Acta Sci. Math. (Szeged)} \textbf{72} (2006), 663--676.
+\bibitem[JY]{JY}
+Y.~Ji and B.~Yang,
+\href{https://arxiv.org/abs/2608.21553v2}{Asymptotic numerical ranges and invariant subspaces of operators},
+arXiv:2608.21553v2 (2026).
+\bibitem[KL]{KL}
+D.~Kmita and C.~Lizama,
+\href{https://arxiv.org/abs/2612.20257v1}{The invariant subspace problem for contractions of spectral radius one},
+arXiv:2612.20257v1 (2026).
+\bibitem[MT]{MT}
+V. M\"uller and Y. Tomilov,
+\href{https://arxiv.org/abs/2612.00340v1}{On the AI's solution to the hyperinvariant subspace problem},
+arXiv:2612.00340v1 (2026).
+\bibitem[OAI]{OAI}
+OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Backward-intertwiners-and-a-transitive-commutant-September-27-2026}{Backward intertwiners and a transitive commutant},
+preprint, September 27, 2026.
+\bibitem[Sh]{Shields}
+A.~L.~Shields,
+\href{https://doi.org/10.1090/surv/013/02}{Weighted shift operators and analytic function theory},
+in \emph{Topics in Operator Theory}, Math. Surveys \textbf{13},
+Amer. Math. Soc., Providence, RI, 1974, 49--128.
+\bibitem[Su]{Suciu}
+L.~Suciu,
+\href{https://arxiv.org/abs/2612.39277v1}{Hyperinvariant subspaces of contractions outside the class $C_{00}$},
+arXiv:2612.39277v1 (2026).
+\bibitem[Xu]{Xu}
+J. Xu, \href{https://github.com/x-jn/bilateral-weighted-shifts-lean/blob/58991889ca801cfbd3086b07294e67808af701be/paper/main.tex}{Every bilateral weighted shift has a nontrivial hyperinvariant subspace},
+version 2 (2026), commit \texttt{5899188}.
+\bibitem[X3]{Xu3}
+J.~Xu, \href{https://hexagonmath.org/2612.07899v3}{Every bilateral weighted shift has a nontrivial hyperinvariant subspace},
+Hexagon 2612.07899v3 (2026), \href{https://github.com/x-jn/bilateral-weighted-shifts-lean/blob/0512ae241039258e794d3d81d8a33e1132fcabd2/paper/main.tex}{\S8}.
+\end{thebibliography}
+\endgroup
+\end{document}

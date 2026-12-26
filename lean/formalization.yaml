@@ -1,0 +1,335 @@
+version: "v0.4"
+
+project:
+  name: "Invertible bilateral operator-weighted shifts with transitive commutant"
+  description: >-
+    We construct invertible bilateral shifts on the Hilbert sum of countably
+    many copies of a separable infinite-dimensional complex Hilbert space.
+    The weights are commuting positive operators, yet every nonzero vector
+    has dense orbit under the commutant. In one example the weights take the
+    form P + (I − P)/65536 with nonzero proper orthogonal projections P.
+    The commutant and the algebra of operators with uniformly bounded
+    conjugates by the weight products contain no nonzero compact operators.
+    In a second family the weights converge to I at both ends and can be
+    uniformly close to I. Both the shift and its adjoint are strongly stable,
+    the spectrum is the unit circle, and the logarithms of inverse power
+    norms have order n/log(n+2). A nonscalar strong subsequential limit
+    of the positive roots of the moduli of powers implies existence of a
+    nontrivial hyperinvariant subspace. We apply this to one-sided strong
+    limits and to Hamid and Pearcy's Problem 4.4. A separate interpolation
+    example includes an unconditional analytic truncation theorem. Only its
+    final transitivity implication assumes the specified analytic-vector
+    consequence of Esterle and Volberg's Theorem 5.8.
+  authors: ["Jianuo Xu"]
+  responsible_maintainers: ["Jianuo Xu"]
+  license: "CC-BY-4.0"
+
+classification:
+  arxiv: ["math.FA"]
+  msc2020: ["47A15", "47B37"]
+
+sources:
+  - title: "Invertible bilateral operator-weighted shifts with transitive commutant"
+    authors: ["Jianuo Xu"]
+    type: paper
+    relationship: formalizes
+    id: "sha256:07d351a1f7d2c04d4962efeec3486ebb53e03121dbdea4c2bfaf9a9a0ba2da14"
+    location: "paper/main.tex in this repository, Theorems A and B and Sections 1–7."
+    note: >-
+      The source identifier is the SHA-256 digest of the English TeX source.
+      The manuscript (Hexagon 2612.08090) and proofs were developed together from a mathematical
+      draft. Precise points of correspondence are given in the alignment
+      table below and in docs/coverage.tsv. No global priority claim is made.
+  - title: "Hyperinvariant subspaces for some operator-weighted bilateral shifts"
+    authors: ["Sami M. Hamid", "Carl Pearcy"]
+    type: paper
+    relationship: other
+    id: "https://acta.hu/download.phtml?id=2912"
+    location: "Acta Sci. Math. (Szeged) 72 (2006), Definitions 2.1–2.2 and Problem 4.4, pp. 666–667 and 675."
+    note: >-
+      Source of the problem and of the matrix convention. The paper asks
+      the question. This development proves existence under its commutation
+      hypothesis.
+  - title: "Every bilateral weighted shift has a nontrivial hyperinvariant subspace"
+    authors: ["Jianuo Xu"]
+    type: paper
+    relationship: background
+    id: "https://hexagonmath.org/2612.07899v3"
+    location: "Theorem 4 and Remark 17 in v2, and Section 8 in v3."
+    note: >-
+      The finite-multiplicity theorem and bounded-conjugate test motivate
+      the constructions. The companion v3 obtains a chain of hyperinvariant
+      subspaces for Problem 4.4 by testing products on a single fiber. Here
+      the proof uses strong convergence on the entire Hilbert sum and
+      establishes existence for the specified matrix up to unitary equivalence.
+  - title: "Asymptotically holomorphic functions and translation invariant subspaces of weighted Hilbert spaces of sequences"
+    authors: ["Jean Esterle", "Alexander Volberg"]
+    type: paper
+    relationship: other
+    id: "https://doi.org/10.1016/S0012-9593(02)01088-1"
+    location: "Ann. Sci. École Norm. Sup. (4) 35 (2002), Theorem 5.8, p. 214."
+    note: >-
+      External input for Section 5.3. The needed analytic-vector implication
+      is stated in full inside the interpolation target, with both exponents
+      set to 2 and a ratio tending to zero. Its weight hypotheses and all
+      deductions from it are proved here. The literature theorem is unproved here.
+  - title: "Backward intertwiners and a transitive commutant"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: background
+    id: "https://github.com/openai/math/tree/main/preprints/Backward-intertwiners-and-a-transitive-commutant-September-27-2026"
+    location: "Preprint dated 27 September 2026."
+    note: "Background on transitive commutants and intertwiners for a quasinilpotent example."
+  - title: "On the AI's solution to the hyperinvariant subspace problem"
+    authors: ["Vladimir Müller", "Yuri Tomilov"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/2612.00340v1"
+    location: "Sections 3–5."
+    note: "Related use of parameter changes between fibers with nonuniform inverse bounds."
+  - title: "The invariant subspace problem for contractions of spectral radius one"
+    authors: ["Daniel Kmita", "Carlos Lizama"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/2612.20257v1"
+    location: "Theorem E and Proposition 11.2."
+    note: "Prior invertible contractions of circle spectrum with trivial hyperinvariant subspaces."
+  - title: "Hyperinvariant subspaces of contractions outside the class C₀₀"
+    authors: ["Laurian Suciu"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/2612.39277v1"
+    location: "Theorem 2.5."
+  - title: "On the existence of hyperinvariant subspaces"
+    authors: ["Aharon Atzmon"]
+    type: paper
+    relationship: background
+    id: "https://jot.theta.ro/jot/archive/1984-011-001/1984-011-001-001.pdf"
+    location: "Theorem 1.3."
+    note: "Comparison with the sufficient uniform logarithmic summability condition."
+  - title: "Invariant subspaces for operators in a general II₁-factor"
+    authors: ["Uffe Haagerup", "Hanne Schultz"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1007/s10240-009-0018-7"
+    location: "Theorem 8.1."
+  - title: "Asymptotic numerical ranges and invariant subspaces of operators"
+    authors: ["Youqing Ji", "Bangyuan Yang"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/2608.21553v2"
+    location: "Proposition 3.4."
+  - title: "Weighted shift operators and analytic function theory"
+    authors: ["Allen L. Shields"]
+    type: book
+    relationship: background
+    id: "https://doi.org/10.1090/surv/013/02"
+    location: "Topics in Operator Theory, Math. Surveys 13 (1974), Question 23."
+
+related_formalizations:
+  - id: "https://github.com/x-jn/bilateral-weighted-shifts-lean/tree/58991889ca801cfbd3086b07294e67808af701be/lean"
+    relationship: other
+    note: >-
+      The same Lean and Mathlib pins are used. The finite-dimensional
+      arguments and the earlier comparison files are not imported here.
+  - id: "https://github.com/x-jn/bilateral-weighted-shifts-lean/tree/0512ae241039258e794d3d81d8a33e1132fcabd2/lean"
+    relationship: independent
+    note: >-
+      Independent development of the Hamid–Pearcy existence result within
+      a different project of the same author. The shared mathematical method
+      uses continuous low and high cutoffs. The v3 development also proves
+      the stronger chain conclusion for shifts.
+
+status:
+  scope: >-
+    Eight theorems in IBWSRegistry. The seven preceding the interpolation
+    target have no external mathematical premise. The last target bundles
+    unconditional properties with one explicitly conditional implication.
+    There are no unresolved proofs in Solution or its project dependencies.
+    The eight independent Challenge placeholders are excluded from the counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "IBWSRegistry.two_point"
+      file: "lean/IBWS/RegistryShifts.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "IBWSRegistry.near_identity"
+      file: "lean/IBWS/RegistryShifts.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "IBWSRegistry.root_criterion"
+      file: "lean/IBWS/RegistryCriteria.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "IBWSRegistry.one_end"
+      file: "lean/IBWS/RegistryCriteria.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "IBWSRegistry.shift_roots"
+      file: "lean/IBWS/RegistryCriteria.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "IBWSRegistry.hamid_pearcy"
+      file: "lean/IBWS/RegistryCriteria.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "IBWSRegistry.truncation"
+      file: "lean/IBWS/RegistryCriteria.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "IBWSRegistry.interpolation"
+      file: "lean/IBWS/RegistryCurve.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+      literature_dependencies:
+        - statement: >-
+            For the class of weights specified in the implication, every
+            nonzero proper closed translation-invariant subspace contains
+            a nonzero vector supported in the nonnegative integers.
+            This premise concerns the transitivity clause alone.
+          source: "Esterle and Volberg, Theorem 5.8, p. 214, DOI 10.1016/S0012-9593(02)01088-1"
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        Parallel proof development with coordinated single-threaded Lean and
+        Lake builds, Mathlib sources, independent applications and Comparator.
+  notes: >-
+    The initial manuscript and partial specifications were AI-assisted.
+    Codex developed the Lean proofs, addressed gaps, revised the mathematics
+    and exposition, checked citations and prepared the verification interface.
+    Jianuo Xu directed the project. The manuscript is primarily AI-generated.
+    No independent human proof check is asserted.
+
+fidelity:
+  divergences: >-
+    The shifts act on genuine unweighted lp sums with multiplication operators.
+    The inner product is conjugate-linear in the first slot. Sections 2–4
+    number blocks and radial steps from one, and Lean from zero. The fiber is
+    constructed explicitly rather than quantified over isomorphic realizations.
+    The cofinite filter on the integers expresses convergence at both ends.
+    Roots are taken after the modulus. Any early zero powers in the index
+    sequence of Section 6.1 do not affect its limit. In Section 5 digits are
+    represented using the half-open unit interval on the additive circle.
+    The external analytic-vector consequence is a hypothesis only of the
+    final implication. The full Esterle–Volberg theorem is outside the scope.
+
+review:
+  status: self-assessed
+  notes: >-
+    Codex compared the expanded target types, the paper and the proof
+    interfaces, including the inverse, the full commutant, both tails,
+    the order of the original matrix and the external implication.
+    Each statement has a separate Lean application and an axiom report.
+    Kernel checks concern the formal propositions. No human review is claimed.
+
+alignment:
+  namespace: "IBWSRegistry"
+  statements:
+    - source: "Theorem A and Sections 1–3, 7"
+      lean: "IBWSRegistry.two_point"
+      module: "IBWS.RegistryShifts"
+      implementation: "IBWS.furtherA"
+      implementation_module: "IBWS.ConsequencesA"
+      status: proved
+      note: >-
+        On one separable infinite-dimensional complex Hilbert fiber all projections are
+        nonzero, proper and pairwise commuting. The weights and their inverses are given on
+        each vector. The right shift has norm 1, its two-sided inverse has norm 65536 and
+        all nonzero commutant orbits are dense. No nonzero compact or finite-rank operator
+        lies in the commutant or in the algebra defined by uniformly bounded conjugates by
+        the invertible products W. Neither tail converges on a nonzero fiber vector.
+    - source: "Theorem B and Section 4, including (6)"
+      lean: "IBWSRegistry.near_identity"
+      module: "IBWS.RegistryShifts"
+      implementation: "IBWS.modelB"
+      implementation_module: "IBWS.ModelB"
+      status: proved
+      note: >-
+        For every real 0 < ε ≤ 1 there is a separate shift with positive commuting weights
+        in [exp(−2ε)I,I] converging to I at infinity. Its distance from the unweighted
+        shift is at most 1−exp(−2ε). It has trivial closed hyperinvariant subspaces and
+        unit circle spectrum. Both the shift and its adjoint are strongly stable. The log
+        inverse power norms equal twice the sums of specified block costs and lie between ε
+        n/log(n+2) and 40002 n/log(n+2) for every natural n.
+    - source: "Section 6.1, Proposition"
+      lean: "IBWSRegistry.root_criterion"
+      module: "IBWS.RegistryCriteria"
+      implementation: "IBWS.strongCriterion"
+      implementation_module: "IBWS.StrongLimit"
+      status: proved
+      note: >-
+        For a bounded complex Hilbert space operator T and natural numbers nⱼ tending to
+        infinity, strong convergence of |T^(nⱼ)|^(1/nⱼ) to a nonscalar operator implies
+        existence of a nonzero proper closed subspace preserved by the whole commutant. T
+        need not be invertible.
+    - source: "Section 6.2, both tails"
+      lean: "IBWSRegistry.one_end"
+      module: "IBWS.RegistryCriteria"
+      implementation: "IBWS.shift_pos_hyper"
+      implementation_module: "IBWS.ShiftLimit"
+      status: proved
+      note: >-
+        For a right shift with pairwise commuting positive weights in a fixed spectral
+        interval [a,b] with a > 0, a nonscalar strong limit at either end suffices for
+        hyperinvariance in the preceding sense. The other branch is IBWS.shift_neg_hyper
+        using the adjoint.
+    - source: "Section 6.2, full-space limit"
+      lean: "IBWSRegistry.shift_roots"
+      module: "IBWS.RegistryCriteria"
+      implementation: "IBWS.right_root_limit"
+      implementation_module: "IBWS.FullShift"
+      status: proved
+      note: >-
+        Under the same weight bounds and commutation, if the positive tail tends strongly
+        to X, the roots of |Tⁿ| converge strongly on the full Hilbert sum to the
+        coordinatewise action of X. No nonscalar assumption enters this limit.
+    - source: "Section 6.3, Hamid–Pearcy Problem 4.4"
+      lean: "IBWSRegistry.hamid_pearcy"
+      module: "IBWS.RegistryCriteria"
+      implementation: "IBWS.hamidPearcy"
+      implementation_module: "IBWS.HamidPearcy"
+      status: proved
+      note: >-
+        Retains separability, infinite dimension, 0 < θ < 1, positivity, commutation, both
+        spectral intervals and both open-interval point-spectrum conditions. The left shift
+        uses Pᵢ for i < 0, identity for i = 0,1 and Pᵢ₋₁ for i ≥ 2. Its unitary equivalents
+        have a nontrivial closed hyperinvariant subspace.
+    - source: "Section 5.4, equations (13)–(18)"
+      lean: "IBWSRegistry.truncation"
+      module: "IBWS.RegistryCriteria"
+      implementation: "IBWS.Interp.postEV"
+      implementation_module: "IBWS.PostEV"
+      status: proved
+      note: >-
+        For a(0) = 0, a(1) ≥ 1/2 and relative powers between 0.95 and 0.99, let a two-sided
+        complex F satisfy the forward bound up to a constant and backward bounds of every
+        positive order in (14). If a nonzero one-sided sequence grows at most as a constant
+        times exp(a(j)) and annihilates F at every lag, then F vanishes everywhere. No
+        restriction on zeros or external mathematical input is used.
+    - source: "Sections 5.1–5.4"
+      lean: "IBWSRegistry.interpolation"
+      module: "IBWS.RegistryCurve"
+      implementation: "IBWS.Interp.interpolated"
+      implementation_module: "IBWS.Interpolated"
+      status: proved
+      note: >-
+        The explicit weights over a product of circles are positive, pairwise commuting,
+        between exp(−2)I and I, and approach I at both ends. The shift is invertible with
+        circle spectrum, both sets of powers tend strongly to zero and log ‖T⁻ⁿ‖ divided by
+        n/log(n+2) tends to 1. These are unconditional. The same witness has trivial
+        hyperinvariant subspaces assuming the analytic-vector proposition spelled out by
+        the local let in this statement.
