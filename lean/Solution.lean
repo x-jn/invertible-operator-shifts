@@ -4,6 +4,7 @@ public import IBWS.RegistryShifts
 public import IBWS.RegistryCriteria
 public import IBWS.RegistryCurve
 public import IBWS.Interpolated
+public import IBWS.CurveSeparation
 public import IBWS.PostEV
 public import IBWS.StrongLimit
 public import IBWS.FullShift
@@ -38,10 +39,10 @@ theorem theoremStrong : StrongCriterion := strongCriterion
 /-- The class with a left shift, both central identities and unitary equivalence. -/
 theorem theoremHP44 : HP44 := hamidPearcy
 
-/-- The analytic implication of §5.3, without assumptions on the zero set. -/
+/-- The analytic implication of §5.4, without assumptions on the zero set. -/
 theorem theoremTruncation : Interp.PostEV := Interp.postEV
 
-/-- The concrete interpolation shift, with EV58 explicit in the final clause. -/
+/-- The concrete interpolation shift, including unconditional transitivity. -/
 theorem theoremInterpolation : Interp.Interpolated := Interp.interpolated
 
 end IBWS

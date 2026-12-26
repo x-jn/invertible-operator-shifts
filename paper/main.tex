@@ -51,16 +51,16 @@ with transitive commutant\par}
 \end{center}
 \begin{abstract}
 We construct invertible bilateral shifts of infinite multiplicity with
-commuting positive weights for which every nonzero vector has a dense
-orbit under the commutant. In one example every weight has spectrum
-$\{2^{-16},1\}$. In a second family the weights tend in norm to the
-identity at both ends and can be uniformly close to it. Their spectrum is the unit circle. Both the shift and its adjoint are strongly
-stable, and the logarithm of the inverse power norm has order
-$n/\log(n+2)$. The proof reduces orthogonality to the commutant to a
-scalar convolution identity and estimates its truncations on long
-blocks. In the other direction, a nonscalar strong limit of the
-weights at one end forces a nontrivial hyperinvariant subspace under
-the same commutativity and uniform positivity hypotheses. This gives
+commuting positive weights for which every nonzero vector has a dense orbit
+under the commutant. In one example every weight has spectrum
+$\{2^{-16},1\}$. In a second family the weights tend in norm to the identity
+at both ends and can be uniformly close to it. Each shift has unit circle
+spectrum. Both the shift and its adjoint are strongly stable, and the
+logarithm of the inverse power norm has order $n/\log(n+2)$. For a third
+construction we prove a bilateral convolution uniqueness theorem and obtain
+the asymptotic constant one. In the opposite direction, a nonscalar strong
+limit of the weights at one end forces a nontrivial hyperinvariant subspace
+under the same commutativity and uniform positivity hypotheses. This gives
 an affirmative answer to Hamid and Pearcy's Problem~4.4.
 \end{abstract}
 {\small\noindent\emph{2020 Mathematics Subject Classification.} 47A15, 47B37.\par
@@ -156,9 +156,16 @@ Sections~1--3 turn this smallness into a contradiction using the Mahler
 measure of two polynomials. In Section~4 the slopes decrease to zero,
 so the exponential loss in a degree-based bound is too large.
 Propagation of a lower bound around a narrow annulus replaces that step.
-Section~5 gives a separate construction by interpolation. It uses
-Esterle and Volberg \cite[Theorem~5.8]{EV} to obtain a single analytic
-vector. Theorems~A and~B are independent of this input.
+
+In Section~5 we interpolate the negative tail on a logarithmic scale.
+For this family $\log\|T^{-n}\|\sim n/\log(n+2)$. We give two proofs
+of transitivity. One uses the analytic-vector conclusion of Esterle
+and Volberg \cite[Theorem~5.8]{EV}. The other proves uniqueness for
+a bilateral convolution with different growth profiles on the two
+sides. It first reduces the allowed growth of the positive coefficients
+by dividing on exponentially small disks. A second truncation then
+forces the coefficients to vanish. This direct argument gives a Lean
+proof of transitivity without a literature hypothesis.
 
 Section~6 shows that a nonscalar strong subsequential limit of
 $|T^n|^{1/n}$ forces a nontrivial hyperinvariant subspace. For operators
@@ -533,10 +540,9 @@ strongly to zero, and the inverse powers satisfy
 \[
    \log\|T^{-n}\|\sim d(n),\qquad d(n)=\frac{n}{\log(n+2)} .
 \]
-For transitivity we use one consequence of Esterle and Volberg. The Lean
-proof takes that consequence as an explicit hypothesis only for this last
-assertion. The construction, the estimates above and the analytic implication
-in Section~5.4 are unconditional.
+After the common reduction in Sections~5.1--5.2, Sections~5.3--5.4
+give one proof via an analytic vector. Sections~5.5--5.7 prove a
+bilateral uniqueness theorem that yields transitivity directly.
 
 \shd{5.1 \quad Construction and power bounds}
 Give $Y=(\mathbb R/\Z)^{\mathbb N_0}$ normalized Haar measure $\nu$.
@@ -631,7 +637,7 @@ the first norm in \eqref{norm} gives
 Indeed $a_x(n)\ge p\,a(n)$ eventually for each fixed $p$, and the
 constant $C_p$ absorbs the remaining terms.
 
-\shd{5.3 \quad The external input and its hypotheses}
+\shd{5.3 \quad An alternative reduction via analytic vectors}
 Set $v(i)=1/w_y(-i)$, so $v(n)=\e^{-a(n)}$ and $v(-n)=\e^{d(n)}$
 for $n\ge0$. Multiplication by $v$ maps $\ell^2(v)$ unitarily onto
 ordinary $\ell^2(\Z)$, taking the right translation to the shift $S_v$
@@ -694,7 +700,7 @@ for some $C\ge0$,
  h\ne0,\qquad |h_j|\le\exp(C+a(j)),\qquad
  \sum_{j\ge0}h_jF_{k-j}=0\quad(k\in\Z).
 \end{equation}
-This is the only use of the external input.
+This is the only use of the external input in this argument.
 
 \shd{5.4 \quad Analytic truncation with zeros allowed}
 We show directly that \eqref{interp-decay} and \eqref{interp-h} imply
@@ -796,6 +802,270 @@ By \eqref{scale} and Cauchy's estimate at degree $N+k$,
 Fix $p=K_1+4$ and let $N\to\infty$. Every $F_k$ vanishes, contradicting
 \eqref{norm}. This proves transitivity for the interpolated shift using
 the input of Section~5.3. \hfill$\square$
+
+\shd{5.5 \quad A bilateral uniqueness theorem}
+
+We now give a direct proof of transitivity. The two factors of the
+convolution may both have infinitely many nonzero terms in each direction.
+We truncate the negative tail of the second factor at two different
+lengths. The longer truncation improves the growth bound for the first
+factor. That improvement makes the shorter truncation effective.
+
+\tagh{Bilateral uniqueness theorem.}
+Let $c,a$ each satisfy \eqref{power}, with value zero at $0$ and
+value at least $1/2$ at $1$. Suppose $c(n)/a(n)\to\infty$. For either
+sequence $u$ write $w_u(-n)=\e^{u(n)}$ and $w_u(n)=\e^{-d(n)}$ for $n\ge0$.
+If
+\begin{equation}\label{bilat}
+ \sum_{i\in\Z}|F_iw_c(i)|^2+\sum_{i\in\Z}|b_i/w_a(-i)|^2<\infty,
+ \qquad \sum_{i\in\Z}F_i b_{k-i}=0 \quad(k\in\Z),
+\end{equation}
+then $F=0$ or $b=0$.
+
+\begin{proof}
+Assume $b\ne0$. The two square sums give \eqref{interp-decay} for $F$
+up to a constant in the positive bound, since $c(n)\ge p\,a(n)$
+eventually for every $p>0$. They also give $|b_n|\le C\e^{a(n)}$
+and $|b_{-n}|\le C\e^{-d(n)}$ for $n\ge0$. In particular
+\[
+  B_m(z)=\sum_{i\ge-m}b_i z^i,\qquad
+  H_N(z)=\sum_{i\ge-N}F_i z^{i+N}
+\]
+are holomorphic for $0<|z|<1$, and $H_N$ extends to zero.
+We use $\Lambda$ from Section~5.4 for the profile $a$.
+Throughout this proof, constants in $O(\cdot)$ may depend on the two
+profiles and sequences. All estimates as $t\downarrow0$ are uniform in
+the angle. In addition to \eqref{scale}, we have
+$\Lambda(t)\le t^{-105}$ for sufficiently small $t$. Indeed, for
+$j\ge (32a(1)/t)^{100}$ the upper bound $a(j)\le a(1)j^{0.99}$
+gives $a(j)\le tj/32$. For smaller $j$, $a(j)=O(t^{-99})$.
+
+\tagh{Two truncation lengths.}
+For $0<t<1/16$ let $s=-\log(1-t)$ and put
+\[
+ L=L(t)=\lfloor\e^{1/(64t)}\rfloor,\qquad
+ D_s(m)=d(m)-sm,\qquad K=K(t)\in\arg\max_{m\ge0}D_s(m).
+\]
+We take the maximum over integers. It exists by sublinearity.
+The numerator of $d''(x)$ in Section~5.3 is nonpositive for $x\ge0$
+by $\log(x+2)\ge2(x+1)/(x+3)$. Thus $D_s$ is nondecreasing up to $K$
+and nonincreasing thereafter. For small $t$,
+\begin{equation}\label{limitsLK}
+ d(m)\ge32tm\ (0\le m\le L),\qquad
+ d(m)\le64tm\ (m\ge L),\qquad L\le K\le\e^{1/t}.
+\end{equation}
+The first two inequalities follow from $\log(m+2)$, and the first
+holds up to $4L$ for small $t$. As $t\le s\le2t$,
+$D_s(4L)\ge120tL>d(L)$, proving the lower bound on $K$.
+The upper bound follows from $D_s(K)\ge0$.
+
+Write
+\[
+ \mathcal B_t=\{1-4t\le |z|\le1-t/8\},\qquad
+ \mathcal N_t=\{z\ne0\mid |\log|z|+s|\le\eta\},
+ \qquad \eta=\e^{-4/t}.
+\]
+For small $t$, $\mathcal N_t\subset\mathcal B_t$, and
+$-8t\le\log|z|\le-t/8$ on $\mathcal B_t$. Put $M(t)=\e^{1/(256t)}$.
+Then, for some $A>0$,
+\begin{align}
+ |B_L(z)|&\le\exp(A\Lambda(t)) &&(z\in\mathcal B_t),\label{Bupper}\\
+ |B_L(z)-B_{L(2t)}(z)|&\le\exp(-M(t)) &&(z\in\mathcal B_t),\label{Bchange}\\
+ |B_K(z)-B_L(z)|&\le\exp(-M(t)) &&(z\in\mathcal N_t).\label{Bpeak}
+\end{align}
+For \eqref{Bupper} use \eqref{interp-series} for $B_0$. Each negative
+term of $B_L$ is bounded by $C\e^{-24tm}$ at index $-m$.
+There are at most $\e^{1/t}$ such terms, and in \eqref{Bchange} each
+has $m>L(2t)$. In \eqref{Bpeak}, $L<m\le K$ implies
+$d(m)+m\log|z|\ge D_s(L)-\eta K\ge30tL-1$. The two error bounds
+follow since $tL(2t)$ dominates $M(t)+1/t$.
+
+\shd{5.6 \quad A lower bound in every direction}
+
+Write $z_t=(1-t)\zeta$ for $|\zeta|=1$. For a fixed $G>0$ we seek
+\begin{equation}\label{Bgood}
+  \exists q,\qquad |q-z_t|\le t/8,\qquad
+  |B_{L(t)}(q)|\ge\exp(-G\Lambda(t))
+\end{equation}
+for all sufficiently small $t$ and every $\zeta$. The initialization
+in Section~5.4 used a single analytic function. Here the negative
+truncation changes with $t$, so we first spread a weaker estimate
+from one angle to the whole circle.
+
+\tagh{Propagation in angle.}
+For a fixed $t$, call a direction good with loss $V$ if
+\eqref{Bgood} holds with $V$ in place of $G\Lambda(t)$. Put
+$E(t)=\e^{1/(1024t)}$. At every sufficiently small $t$ there is a
+direction good with loss $E(t)$. Indeed, choose $j$ with $b_j\ne0$.
+On $|z|=1-t$ a Laurent coefficient gives
+$\max|B_{L(t)}|\ge |b_j|(1-t)^j$ once $L(t)\ge-j$.
+
+Suppose a direction at $2t$ is good with loss $V\le E(2t)$.
+Its witness lies in $\mathcal B_t$. By \eqref{Bchange} we may replace
+$B_{L(2t)}$ there by $B_{L(t)}$ at cost one in the loss.
+The four rotations of Section~5.4 take place in $\mathcal B_t$.
+For the inner boundary, a disk centered within $r$ of $z_x$ and
+aimed at $z_y$ has $|z|\ge1-2x+y-2r$. Substituting the successive
+radii and errors gives $|z|\ge1-4t$ in each case. With
+$U=A\Lambda(t)$, the resulting loss at $t$ is at most
+$7^4(U+V+1)$.
+
+We may now turn by any angle of absolute value at most $10^{-6}$.
+Take $h=\lceil1/(20000t)\rceil$ equal steps. Each chord has length
+at most $t/8$. From a point within $t/8$ of one stop the next is
+within $t/4$. A single rotation \eqref{rot} restores the $t/8$
+error bound, and the entire disk stays in $\mathcal B_t$.
+Since $7^h\le\exp(3+1/(10000t))$, the new loss is at most
+\[
+  \exp(3+1/(10000t))\bigl(U+7^4(U+E(2t)+1)\bigr)\le E(t).
+\]
+Here $U$ grows at most polynomially and
+$1/10000+1/2048<1/1024$. Thus halving the depth enlarges the good
+arc by $10^{-6}$ in each direction. A fixed finite number $J$ of
+halvings covers the whole circle. For any sufficiently small final
+$t$, start at $2^Jt$. This proves the claim with loss $E(t)$ for all
+angles simultaneously.
+
+\tagh{Improving the loss.}
+Choose $t_0>0$ small enough for the preceding estimates. On
+$[t_0/2,t_0]$, choose $G$ so that $G\Lambda(t)\ge E(t)$.
+Increase $G$ so that by \eqref{scale}
+\[
+  7^4\bigl(A\Lambda(t)+G\Lambda(2t)+1\bigr)\le G\Lambda(t)
+  \qquad(0<t\le t_0/2).
+\]
+At $2t$ take the better of the losses $E(2t)$ and $G\Lambda(2t)$.
+The first permits the change of truncation, and the second controls
+the result of the four radial rotations. Dyadic induction gives
+\eqref{Bgood}.
+
+\tagh{Shrinking the disk.}
+Set $\rho=\e^{-8/t}$. The closed disk of radius $\rho$ centered at
+$z_t$ lies in $\mathcal N_t$ by the mean value theorem for $\log$.
+We claim that somewhere within $\rho/2$ of $z_t$,
+\begin{equation}\label{Bsmall}
+   |B_K|\ge\exp(-C_1 t^{-110}).
+\end{equation}
+Start with $q$ from \eqref{Bgood}. If $|q-z_t|>\rho/2$, apply the
+maximum modulus principle to $B_L(z)/(z-z_t)^m$ on the annulus
+$\rho/2\le |z-z_t|\le t/4$, with
+$m=\lceil2((A+G)\Lambda(t)+1)\rceil$.
+The outer boundary gives a value strictly below the modulus at $q$
+by \eqref{Bupper} and $2^m>\exp((A+G)\Lambda(t))$. On the inner
+boundary some point therefore satisfies
+\[
+   |B_L|\ge\exp(-G\Lambda(t))(4\rho/t)^m.
+\]
+In either case the logarithmic loss is $O((1+\Lambda(t))/t)$.
+Now \eqref{Bpeak} and $\Lambda(t)\le t^{-105}$ give \eqref{Bsmall}.
+
+\shd{5.7 \quad The two product estimates}
+
+For a positive weight $W$ on $\Z$, suppose
+\begin{equation}\label{budget}
+  \sup_{k\in\Z}\sum_i |F_i| W(i)\frac{|b_{k-i}|}{w_a(i-k)}\le C_W.
+\end{equation}
+At degree $j\ge-m$ of $B_mH_N$ put $k=j-N$. The coefficient is
+the part of the convolution at $k$ retained on $-N\le i\le k+m$.
+It equals the negative of the complementary part by \eqref{bilat}.
+Thus the modulus of this Laurent term at $z$ is at most $C_W\e^V$
+if on either part we have
+\begin{equation}\label{term}
+  \log w_a(i-k)-\log W(i)+j\log|z|\le V.
+\end{equation}
+If $V=V_0-\delta|j|$ with $0<\delta\le1$, summing over all $j$
+costs at most $4/\delta$ by the geometric series.
+
+\tagh{First estimate.}
+Take $W=w_c$, $m=K$, $N=0$, $z\in\mathcal N_t$.
+Cauchy--Schwarz gives \eqref{budget}. Fix $D\ge0$ with $a(n)\le D+c(n)$.
+We prove \eqref{term} with $V=D+\Lambda(t)+4-\eta|j|$.
+
+For $j\ge0$ use the complementary part. If $i<0$, subadditivity bounds
+the difference of the logarithms by $D+a(j)$. Use
+$a(j)\le\Lambda(t)+tj/32$ and $\log|z|\le-t/8$.
+If $i>j+K$, put $l=i-j>K$. The difference is $d(l+j)-d(l)$,
+at most $sj$ by monotonicity of $D_s$ beyond $K$.
+For $j\le\e^{2/t}$ we have $2\eta j\le2$. For larger $j$ use instead
+$d(l+j)-d(l)\le d(j)\le tj/2$ and $\log|z|\le-t+\eta$.
+For $j<0$ use the retained part. Here $0\le i\le i-j\le K$,
+so $D_s(i)\le D_s(i-j)$. The left side of \eqref{term} is then
+at most $\eta|j|$, and $2\eta|j|\le2\eta K\le2$.
+
+Since $-\log\eta=4/t\le16\Lambda(t)$, we obtain
+\[
+    |B_K(z)H_0(z)|\le\exp(O(\Lambda(t)))\qquad(z\in\mathcal N_t).
+\]
+Also $|B_K|\le\exp(O(\Lambda(t)))$ there by
+\eqref{Bupper} and \eqref{Bpeak}. Apply \eqref{division} on the
+disk of radius $\rho$ about $z_t$, using \eqref{Bsmall}. We get
+$|H_0(z_t)|\le\exp(C_2 t^{-110})$. Cauchy's estimate with
+$t=1/(32768\log(n+2))$ now gives
+\begin{equation}\label{gain}
+   |F_n|\le\exp(C_3+d(n)/4096)\qquad(n\ge0).
+\end{equation}
+Indeed the radial cost is at most $2tn$, and
+$(\log(n+2))^{110}=o(d(n))$.
+
+\tagh{Second estimate.}
+Fix $p>0$, let $t=a(N)/N$ and take $m=L(t)$, $z\in\mathcal B_t$.
+Change the weight to
+\[
+  W(-n)=\e^{(p+1)a(n)},\qquad W(n)=\e^{-d(n)/2048}\qquad(n\ge0).
+\]
+Now $(F_iW(i))$ is absolutely summable by \eqref{gain} and
+\eqref{interp-decay} with exponent $p+2$. The sequence
+$(b_i/w_a(-i))$ is bounded, giving \eqref{budget}.
+For some $D_p\ge0$ we have
+\[
+ p\,a(l)\le D_p+d(l)/4\quad(l\ge0),\qquad
+ p\,a(N)\le d(L)/4\quad(N\text{ sufficiently large}).
+\]
+Indeed $a(l)=O(l^{0.99})=o(d(l))$, and $L\ge N$ eventually since
+$t\log(N+2)\to0$.
+
+We use $V=D_p-p\,a(N)+\Lambda(t)-t|j|/32$ in \eqref{term}.
+For $j\ge0$ and $i<-N$, the difference of the logarithms is at most
+$a(j)-p\,a(N)$ by subadditivity. In the other omitted range
+$i>j-N+L$, set $l=i-j+N>L$ and write $i_+=\max(i,0)$. Since
+$i_+\le l+j$ and $\log(l+2)\ge1/(64t)$, we have
+\[
+ \log w_a(l)-\log W(i)
+ \le -d(l)+d(i_+)/2048
+ \le -d(l)+d(l)/2048+tj/32 .
+\]
+Use $d(l)\ge4p\,a(N)$ and $\log|z|\le-t/8$ in these two ranges.
+
+For $j<0$ use the retained part. Put $l=i-j+N$ and $i_-=\max(-i,0)$.
+Then $|j|\le l\le L$, $i_+\le l$ and $N\le i_-+l$.
+Consequently $p\,a(N)\le p\,a(i_-)+D_p+d(l)/4$ and
+\[
+ \log w_a(l)-\log W(i)
+ \le -d(l)-(p+1)a(i_-)+d(l)/2048
+ \le D_p-p\,a(N)-d(l)/2 .
+\]
+By \eqref{limitsLK}, $d(l)/2\ge16t|j|$, while
+$j\log|z|\le8t|j|$. This proves the desired estimate.
+
+Summing as before and using $\log(32/t)\le128\Lambda(t)$ gives
+\[
+ |B_L(z)H_N(z)|\le
+ \exp\bigl(C_p-p\,a(N)+1000\Lambda(t)\bigr)\qquad(z\in\mathcal B_t).
+\]
+Use \eqref{division} on the disk of radius $t/4$ about $z_t$ with
+\eqref{Bupper} and \eqref{Bgood}. By \eqref{scale},
+\[
+ |H_N(z_t)|\le\exp\bigl(C'_p+(C_4-p)a(N)\bigr)
+\]
+with $C_4$ independent of $p$. As at the end of Section~5.4, taking
+$p=C_4+4$ and extracting degree $N+k$ gives $F_k=0$ for every $k$.
+\end{proof}
+
+\tagh{Application.}
+For the pair in Section~5.2, take $c=a_x$, $a=a_y$. The separation
+$c(n)/a(n)\to\infty$ and \eqref{norm} give \eqref{bilat} with two
+nonzero factors, which the theorem excludes. This proves transitivity
+of the interpolated shift directly.
 
 \pn{6 \quad Nonscalar strong limits}
 
@@ -1030,12 +1300,26 @@ exclusions also hold for finite rank. \hfill$\square$
 
 \pn{Formalization and scope}
 Lean checks Theorem~A and Section~7 on one witness, Theorem~B on a
-separate family, and all three results of Section~6. In Section~5 the
-construction, power estimates, spectrum, stability, weight tests and
-analytic truncation are formalized. Only the final transitivity implication
-assumes the analytic-vector consequence of \cite[Theorem~5.8]{EV}.
+separate family, and the results of Section~6. The formalization also
+proves the bilateral uniqueness theorem and the full interpolation
+example, including transitivity, by the direct argument in
+Sections~5.5--5.7. None of the nine comparison targets assumes a
+result from the literature. For the alternative proof in
+Sections~5.3--5.4 the weight tests and analytic truncation are verified.
+The analytic-vector consequence of \cite[Theorem~5.8]{EV} remains an
+explicit premise of that alternative argument only.
 In Sections~2--4 the Lean indices for block $j$ and step $s$ are $j-1$
 and $s-1$.
+
+\smallskip
+\noindent\emph{Proof files.}
+The \href{https://github.com/x-jn/invertible-operator-shifts}{source repository}
+contains the Lean~4.37.1 project, its dependency manifest and a
+table matching results to declarations. The comparison statements are
+in \texttt{lean/Challenge.lean}. The complete proofs are imported by
+\texttt{lean/Solution.lean}. The two results for the direct argument
+are \texttt{IBWSRegistry.bilateral\_uniqueness} and
+\texttt{IBWSRegistry.interpolation}.
 
 \smallskip
 \noindent\emph{Disclosure.} OpenAI models including Codex were used
@@ -1048,11 +1332,12 @@ verification is claimed. Lean checks the formal statements.
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 Third-party material retains its own terms.
 
+\clearpage
 \begingroup
-\small
 \renewcommand{\refname}{\color{ink}References}
 \begin{thebibliography}{OAI}
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{5pt}
+\raggedright
 \bibitem[A]{Atzmon}
 A.~Atzmon,
 \href{https://jot.theta.ro/jot/archive/1984-011-001/1984-011-001-001.pdf}{On the existence of hyperinvariant subspaces},

@@ -16,10 +16,10 @@ project:
     norms have order n/log(n+2). A nonscalar strong subsequential limit
     of the positive roots of the moduli of powers implies existence of a
     nontrivial hyperinvariant subspace. We apply this to one-sided strong
-    limits and to Hamid and Pearcy's Problem 4.4. A separate interpolation
-    example includes an unconditional analytic truncation theorem. Only its
-    final transitivity implication assumes the specified analytic-vector
-    consequence of Esterle and Volberg's Theorem 5.8.
+    limits and to Hamid and Pearcy's Problem 4.4. A direct bilateral
+    convolution uniqueness theorem establishes transitivity for an interpolated
+    example with asymptotic constant one for log inverse power norms on
+    the scale n/log(n+2).
   authors: ["Jianuo Xu"]
   responsible_maintainers: ["Jianuo Xu"]
   license: "CC-BY-4.0"
@@ -33,11 +33,11 @@ sources:
     authors: ["Jianuo Xu"]
     type: paper
     relationship: formalizes
-    id: "sha256:07d351a1f7d2c04d4962efeec3486ebb53e03121dbdea4c2bfaf9a9a0ba2da14"
+    id: "sha256:b430eff271a28094027555e11017dafb66f5b180f172c902c753177a89793bae"
     location: "paper/main.tex in this repository, Theorems A and B and Sections 1–7."
     note: >-
       The source identifier is the SHA-256 digest of the English TeX source.
-      The manuscript (Hexagon 2612.08090) and proofs were developed together from a mathematical
+      The manuscript (second submission of Hexagon 2612.08090) and proofs were developed together from a mathematical
       draft. Precise points of correspondence are given in the alignment
       table below and in docs/coverage.tsv. No global priority claim is made.
   - title: "Hyperinvariant subspaces for some operator-weighted bilateral shifts"
@@ -65,14 +65,14 @@ sources:
   - title: "Asymptotically holomorphic functions and translation invariant subspaces of weighted Hilbert spaces of sequences"
     authors: ["Jean Esterle", "Alexander Volberg"]
     type: paper
-    relationship: other
+    relationship: background
     id: "https://doi.org/10.1016/S0012-9593(02)01088-1"
     location: "Ann. Sci. École Norm. Sup. (4) 35 (2002), Theorem 5.8, p. 214."
     note: >-
-      External input for Section 5.3. The needed analytic-vector implication
-      is stated in full inside the interpolation target, with both exponents
-      set to 2 and a ratio tending to zero. Its weight hypotheses and all
-      deductions from it are proved here. The literature theorem is unproved here.
+      The alternative proof of Sections 5.3–5.4 uses the analytic-vector
+      consequence stated as IBWS.Interp.EV58. Its weight hypotheses and the
+      deductions from it are proved here. The general literature result is
+      outside the scope. No comparison target requires it.
   - title: "Backward intertwiners and a transitive commutant"
     authors: ["OpenAI"]
     type: paper
@@ -142,11 +142,10 @@ related_formalizations:
 
 status:
   scope: >-
-    Eight theorems in IBWSRegistry. The seven preceding the interpolation
-    target have no external mathematical premise. The last target bundles
-    unconditional properties with one explicitly conditional implication.
+    Nine theorems in IBWSRegistry. No target assumes a literature result.
+    The direct proof of the interpolation example uses bilateral uniqueness.
     There are no unresolved proofs in Solution or its project dependencies.
-    The eight independent Challenge placeholders are excluded from the counts.
+    The nine independent Challenge placeholders are excluded from the counts.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -186,18 +185,16 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "lean/comparator.json"
+    - declaration: "IBWSRegistry.bilateral_uniqueness"
+      file: "lean/IBWS/RegistryCurve.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
     - declaration: "IBWSRegistry.interpolation"
       file: "lean/IBWS/RegistryCurve.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "lean/comparator.json"
-      literature_dependencies:
-        - statement: >-
-            For the class of weights specified in the implication, every
-            nonzero proper closed translation-invariant subspace contains
-            a nonzero vector supported in the nonnegative integers.
-            This premise concerns the transitivity clause alone.
-          source: "Esterle and Volberg, Theorem 5.8, p. 214, DOI 10.1016/S0012-9593(02)01088-1"
 
 automation:
   methods:
@@ -224,15 +221,16 @@ fidelity:
     Roots are taken after the modulus. Any early zero powers in the index
     sequence of Section 6.1 do not affect its limit. In Section 5 digits are
     represented using the half-open unit interval on the additive circle.
-    The external analytic-vector consequence is a hypothesis only of the
-    final implication. The full Esterle–Volberg theorem is outside the scope.
+    Sections 5.5–5.7 prove transitivity without any analytic-vector assumption.
+    The alternative proof in Sections 5.3–5.4 is conditional in Lean.
 
 review:
   status: self-assessed
   notes: >-
     Codex compared the expanded target types, the paper and the proof
     interfaces, including the inverse, the full commutant, both tails,
-    the order of the original matrix and the external implication.
+    the order of the original matrix, the reflected reciprocal weight and
+    the use of a single witness for the interpolation conclusions.
     Each statement has a separate Lean application and an axiom report.
     Kernel checks concern the formal propositions. No human review is claimed.
 
@@ -320,7 +318,20 @@ alignment:
         positive order in (14). If a nonzero one-sided sequence grows at most as a constant
         times exp(a(j)) and annihilates F at every lag, then F vanishes everywhere. No
         restriction on zeros or external mathematical input is used.
-    - source: "Sections 5.1–5.4"
+    - source: "Sections 5.5–5.7, bilateral uniqueness theorem"
+      lean: "IBWSRegistry.bilateral_uniqueness"
+      module: "IBWS.RegistryCurve"
+      implementation: "IBWS.Interp.Direct.separated"
+      implementation_module: "IBWS.DirectWeights"
+      status: proved
+      note: >-
+        Both profiles vanish at zero, start at least at 1/2 at index one and
+        satisfy the two relative power bounds. The ratio of the first to the
+        second tends to infinity. The factors have square-summable products
+        with the first weight and the reflected reciprocal of the second
+        weight, respectively. Zero convolution at every integer lag forces
+        at least one factor to vanish identically.
+    - source: "Sections 5.1–5.7"
       lean: "IBWSRegistry.interpolation"
       module: "IBWS.RegistryCurve"
       implementation: "IBWS.Interp.interpolated"
@@ -330,6 +341,5 @@ alignment:
         The explicit weights over a product of circles are positive, pairwise commuting,
         between exp(−2)I and I, and approach I at both ends. The shift is invertible with
         circle spectrum, both sets of powers tend strongly to zero and log ‖T⁻ⁿ‖ divided by
-        n/log(n+2) tends to 1. These are unconditional. The same witness has trivial
-        hyperinvariant subspaces assuming the analytic-vector proposition spelled out by
-        the local let in this statement.
+        n/log(n+2) tends to 1. The same witness has trivial hyperinvariant subspaces
+        by the direct bilateral convolution argument.

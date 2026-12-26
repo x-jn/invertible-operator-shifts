@@ -119,6 +119,24 @@ example (a : ℕ → ℝ) (F : ℤ → ℂ) (h : ℕ → ℂ)
     (hz : ∀ k : ℤ, HasSum (fun j : ℕ => h j * F (k-j)) 0) : ∀ k, F k = 0 :=
   IBWSRegistry.truncation a F h h0 h1 lo hi hf hr hn hh hz
 
+#check IBWSRegistry.bilateral_uniqueness
+#print axioms IBWSRegistry.bilateral_uniqueness
+example (x a : ℕ → ℝ) (F b : ℤ → ℂ)
+    (hx0 : x 0 = 0) (hx1 : 1/2 ≤ x 1)
+    (hxlo : ∀ {n m : ℕ}, 0 < n → n ≤ m → x n * ((m:ℝ)/n)^(0.95:ℝ) ≤ x m)
+    (hxhi : ∀ {n m : ℕ}, 0 < n → n ≤ m → x m ≤ x n * ((m:ℝ)/n)^(0.99:ℝ))
+    (ha0 : a 0 = 0) (ha1 : 1/2 ≤ a 1)
+    (halo : ∀ {n m : ℕ}, 0 < n → n ≤ m → a n * ((m:ℝ)/n)^(0.95:ℝ) ≤ a m)
+    (hahi : ∀ {n m : ℕ}, 0 < n → n ≤ m → a m ≤ a n * ((m:ℝ)/n)^(0.99:ℝ))
+    (hg : ∀ p : ℝ, 0 < p → ∀ᶠ n : ℕ in atTop, p*a n ≤ x n)
+    (hz : ∀ k : ℤ, HasSum (fun i : ℤ => F i * b (k-i)) 0) :
+    let d (n : ℕ) := (n : ℝ) / Real.log (n+2)
+    let w (r : ℕ → ℝ) (i : ℤ) := Real.exp (r (-i).toNat - d i.toNat)
+    Summable (fun i : ℤ => (‖F i‖ * w x i)^2) →
+    Summable (fun i : ℤ => (‖b i‖ / w a (-i))^2) →
+    (∀ i, F i = 0) ∨ (∀ i, b i = 0) :=
+  IBWSRegistry.bilateral_uniqueness x a F b hx0 hx1 hxlo hxhi ha0 ha1 halo hahi hg hz
+
 #check IBWSRegistry.interpolation
 #print axioms IBWSRegistry.interpolation
 example :
@@ -145,6 +163,5 @@ example :
         R ∘L T = 1 ∧ T ∘L R = 1 ∧ ‖T‖ ≤ 1 ∧ spectrum ℂ T = {z : ℂ | ‖z‖ = 1} ∧
         StronglyStable T ∧ StronglyStable (ContinuousLinearMap.adjoint T) ∧
         Tendsto (fun n : ℕ => Real.log ‖R ^ n‖ / d n) atTop (𝓝 1) ∧
-        (IBWS.Interp.EV58 → TrivialHyperlat T) :=
+        TrivialHyperlat T :=
   IBWSRegistry.interpolation
-

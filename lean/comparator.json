@@ -9,6 +9,7 @@
     "IBWSRegistry.shift_roots",
     "IBWSRegistry.hamid_pearcy",
     "IBWSRegistry.truncation",
+    "IBWSRegistry.bilateral_uniqueness",
     "IBWSRegistry.interpolation"
   ],
   "permitted_axioms": [

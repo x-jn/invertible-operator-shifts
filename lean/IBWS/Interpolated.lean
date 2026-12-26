@@ -1,7 +1,7 @@
 module
 
 public import IBWS.CurvePower
-public import IBWS.CurveSeparation
+public import IBWS.DirectShift
 public import IBWS.TorusDimension
 public import IBWS.Transitivity
 public import IBWS.Positive
@@ -11,8 +11,8 @@ public import IBWS.Stability
 
 /-! # The original interpolated family
 
-The construction, spectrum, stability and asymptotic constant are
-unconditional. Only the final transitivity clause depends on EV58. -/
+The same witness satisfies every assertion. The proof of transitivity
+uses the two truncations of the bilateral convolution. -/
 
 open MeasureTheory Filter Real
 open scoped Topology
@@ -28,7 +28,7 @@ def Interpolated : Prop :=
       R ∘L T = 1 ∧ T ∘L R = 1 ∧ ‖T‖ ≤ 1 ∧ spectrum ℂ T = {z : ℂ | ‖z‖ = 1} ∧
       StronglyStable T ∧ StronglyStable (ContinuousLinearMap.adjoint T) ∧
       Tendsto (fun n : ℕ => log ‖R ^ n‖ / d n) atTop (𝓝 1) ∧
-      (EV58 → TrivialHyperlat T)
+      TrivialHyperlat T
 
 theorem interpolated : Interpolated := by
   have : Nontrivial (H₂ ν) := by
@@ -58,6 +58,6 @@ theorem interpolated : Interpolated := by
     (Filter.Eventually.of_forall fun y => rho_limits (amp_profile (digit_bounded y)) d_profile)
   exact ⟨torus_separable,torus_infinite,A,T,R,h.mult,h.comm,h.pos,hl,hT,rt,tr,ht,
     spectrum_shift A T R hT rt tr ht (curve_growth R hi),hst,hco,curve_inverse_asymptotic R hi,
-    fun ev => (curve_separates ev hs).trivial⟩
+    (curve_separates_direct hs).trivial⟩
 
 end IBWS.Interp

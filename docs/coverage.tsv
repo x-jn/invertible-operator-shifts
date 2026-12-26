@@ -14,24 +14,28 @@ B2	§4.1	6	Exact inverse log norm for every length, constants ε and 40002	IBWS.
 B3	§4.2	6–8	Centering, rotations, joint circle bound and scalar uniqueness	IBWS.crossingB, IBWS.propagate, IBWS.joint_center, IBWS.uniqueB	CrossingB, Propagation, Joint, UniquenessB	AcceptB	proved
 B	Theorem B	1, 6–8	A new witness for each 0 < ε ≤ 1	IBWS.theoremB, IBWS.modelB	Solution, ModelB	AcceptB	proved
 C1	§5.1	8–9	Explicit dyadic interpolation, shift, inverse, spectrum and log inverse asymptotic	IBWS.Interp.curve_inverse_asymptotic, IBWS.Interp.interpolated	CurvePower, Interpolated	AcceptInterpolation	proved
-C2	§5.2	9	Late coordinates, unbounded height separation and selection of a pair	IBWS.Interp.torus_overlap, IBWS.Interp.make_ev_pair	TorusOverlap, CPair	AcceptInterpolation	proved
+C2	§5.2	9	Late coordinates, unbounded height separation and selection of a pair	IBWS.Interp.torus_overlap, IBWS.make_pair, IBWS.Interp.make_ev_pair	TorusOverlap, Pair, CPair	AcceptInterpolation	proved
 C3	§5.3	9–10	Reflected weight and closed nonzero proper translation-invariant subspace	IBWS.Interp.dual_model, IBWS.Interp.kills_space	DualModel, Annihilator	AcceptInterpolation	proved
 C4	§5.3	10	Divergence, eventual log monotonicity and concavity, exact quotient and limit	IBWS.Interp.v_diverges, IBWS.Interp.v_monotone, IBWS.Interp.v_concave, IBWS.Interp.v_ratio	Diverges, Concavity, Ratio	AcceptInterpolation	proved
 EV	§5.3	10	Analytic-vector consequence of Esterle and Volberg, Theorem 5.8, p. 214	IBWS.Interp.EV58	EVSpec	AcceptInterpolation	external proposition, unproved
 C5	§5.4	10–11	Analytic truncation with zeros allowed	IBWS.theoremTruncation, IBWS.Interp.postEV	Solution, PostEV	AcceptTruncation	proved
-C6	§5.4	11	Transitivity for the supplementary interpolation example alone	IBWS.Interp.curve_separates	CurveSeparation	AcceptInterpolation	proved assuming EV58
-C	§5	8–11	Single example with unconditional properties and a conditional transitivity clause	IBWS.theoremInterpolation	Solution	AcceptInterpolation	proved as an implication in the last clause
-S	§6.1	12	Root criterion for arbitrary bounded operators, including noninvertible ones	IBWS.theoremStrong	Solution	AcceptStrong	proved
-S1	§6.2	12–13	Root convergence on the whole Hilbert sum and existence at either end	IBWS.full_root_limit, IBWS.shift_pos_hyper, IBWS.shift_neg_hyper	FullShift, ShiftLimit	AcceptStrong	proved
-HP	§6.3	13	Original left-shift matrix and unitary equivalents	IBWS.theoremHP44, IBWS.hp_matrix, IBWS.hasHyper_unitary	Solution, HamidPearcy, DualShift	AcceptHP	proved
-K1	§7.1	14	Weak convergence to half the identity and no vectorwise norm limits on either tail	IBWS.MidFamily.weak, IBWS.noStrongA, IBWS.noStrongA_neg	Midpoint, NoStrong	AcceptCompact	proved
-K2	§§7.2–7.3	14–15	No nonzero compact or finite-rank operators in either algebra	IBWS.noFibreCompact, IBWS.noCompactA, IBWS.fibre_finiteRank_zero, IBWS.commutant_finiteRank_zero	Compact	AcceptCompact	proved
-K	§7	13–15	All conclusions on the same shift as Theorem A	IBWS.theoremCompact, IBWS.furtherA	Solution, ConsequencesA	AcceptCompact	proved
-P1	Theorem A and Sections 1–3, 7	1, 3–5, 13–15	Two-point system and both compactness results	IBWSRegistry.two_point	RegistryShifts	AcceptRegistry	proved
+C6	§5.4	11	Alternative transitivity proof via the analytic-vector implication	IBWS.Interp.curve_separates	CurveSeparation	AcceptInterpolation	proved assuming EV58
+C7	§5.5	12	Bilateral uniqueness for separated profiles	IBWS.Interp.Direct.separated	DirectWeights	AcceptInterpolation	proved
+C8	§§5.6–5.7	13–15	Moving Laurent truncations and the two coefficient estimates	IBWS.Interp.Direct.get_growth, IBWS.Interp.Direct.finish, IBWS.Interp.Direct.unique	DirectGrowth, DirectFinal, DirectUnique	AcceptInterpolation	proved
+C9	§5.7	15	Separation of nonzero vectors for the interpolated shift	IBWS.Interp.curve_separates_direct	DirectShift	AcceptInterpolation	proved
+C	§5	8–15	One interpolated shift with transitive commutant and asymptotic constant one	IBWS.theoremInterpolation	Solution	AcceptInterpolation	proved
+S	§6.1	15–16	Root criterion for arbitrary bounded operators, including noninvertible ones	IBWS.theoremStrong	Solution	AcceptStrong	proved
+S1	§6.2	16	Root convergence on the whole Hilbert sum and existence at either end	IBWS.full_root_limit, IBWS.shift_pos_hyper, IBWS.shift_neg_hyper	FullShift, ShiftLimit	AcceptStrong	proved
+HP	§6.3	16–17	Original left-shift matrix and unitary equivalents	IBWS.theoremHP44, IBWS.hp_matrix, IBWS.hasHyper_unitary	Solution, HamidPearcy, DualShift	AcceptHP	proved
+K1	§7.1	17	Weak convergence to half the identity and no vectorwise norm limits on either tail	IBWS.MidFamily.weak, IBWS.noStrongA, IBWS.noStrongA_neg	Midpoint, NoStrong	AcceptCompact	proved
+K2	§§7.2–7.3	17–18	No nonzero compact or finite-rank operators in either algebra	IBWS.noFibreCompact, IBWS.noCompactA, IBWS.fibre_finiteRank_zero, IBWS.commutant_finiteRank_zero	Compact	AcceptCompact	proved
+K	§7	17–18	All conclusions on the same shift as Theorem A	IBWS.theoremCompact, IBWS.furtherA	Solution, ConsequencesA	AcceptCompact	proved
+P1	Theorem A and Sections 1–3, 7	1, 3–5, 17–18	Two-point system and both compactness results	IBWSRegistry.two_point	RegistryShifts	AcceptRegistry	proved
 P2	Theorem B and Section 4, including (6)	1, 6–8	Near-identity system with the exact growth formula	IBWSRegistry.near_identity	RegistryShifts	AcceptRegistry	proved
-P3	Section 6.1, Proposition	12	Strong subsequential root criterion	IBWSRegistry.root_criterion	RegistryCriteria	AcceptRegistry	proved
-P4	Section 6.2, both tails	12–13	Strong limit on either tail	IBWSRegistry.one_end	RegistryCriteria	AcceptRegistry	proved
-P5	Section 6.2, full-space limit	12–13	Full Hilbert sum root limit	IBWSRegistry.shift_roots	RegistryCriteria	AcceptRegistry	proved
-P6	Section 6.3, Hamid–Pearcy Problem 4.4	13	Hamid–Pearcy Problem 4.4	IBWSRegistry.hamid_pearcy	RegistryCriteria	AcceptRegistry	proved
+P3	Section 6.1, Proposition	15–16	Strong subsequential root criterion	IBWSRegistry.root_criterion	RegistryCriteria	AcceptRegistry	proved
+P4	Section 6.2, both tails	16	Strong limit on either tail	IBWSRegistry.one_end	RegistryCriteria	AcceptRegistry	proved
+P5	Section 6.2, full-space limit	16	Full Hilbert sum root limit	IBWSRegistry.shift_roots	RegistryCriteria	AcceptRegistry	proved
+P6	Section 6.3, Hamid–Pearcy Problem 4.4	16–17	Hamid–Pearcy Problem 4.4	IBWSRegistry.hamid_pearcy	RegistryCriteria	AcceptRegistry	proved
 P7	Section 5.4, equations (13)–(18)	10–11	Analytic truncation	IBWSRegistry.truncation	RegistryCriteria	AcceptRegistry	proved
-P8	Sections 5.1–5.4	8–11	Interpolation example with EV explicitly scoped	IBWSRegistry.interpolation	RegistryCurve	AcceptRegistry	proved as stated, last clause conditional
+P8	Sections 5.5–5.7, bilateral uniqueness theorem	12–15	Bilateral convolution uniqueness	IBWSRegistry.bilateral_uniqueness	RegistryCurve	AcceptRegistry	proved
+P9	Sections 5.1–5.7	8–15	Unconditional interpolation example	IBWSRegistry.interpolation	RegistryCurve	AcceptRegistry	proved

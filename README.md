@@ -1,6 +1,6 @@
 # Invertible bilateral operator-weighted shifts with transitive commutant
 
-**Jianuo Xu** · [Paper](paper/main.pdf) · [TeX](paper/main.tex) · [Comparison statements](lean/Challenge.lean) · [Proofs](lean/Solution.lean) · [Coverage](docs/coverage.tsv) · [Verification](docs/verification.md)
+**Jianuo Xu** · [Hexagon 2612.08090](https://hexagonmath.org/2612.08090) · [Paper](paper/main.pdf) · [TeX](paper/main.tex) · [Comparison statements](lean/Challenge.lean) · [Proofs](lean/Solution.lean) · [Coverage](docs/coverage.tsv) · [Verification](docs/verification.md)
 
 Let $T$ act on $\ell^2(\mathbb Z,H)$ by $(Tf)_{n+1}=A_n f_n$.
 We construct invertible shifts of infinite multiplicity whose commutant has
@@ -29,7 +29,12 @@ $$
 \le\frac{40002n}{\log(n+2)}.
 $$
 
-The [Comparator configuration](lean/comparator.json) names eight theorems
+In **Section 5**, an interpolated family of scalar profiles gives a third
+shift for which the ratio of the logarithmic inverse power norm to
+$n/\log(n+2)$ tends to 1. The new argument in Sections 5.5–5.7 proves
+transitivity directly on that same shift.
+
+The [Comparator configuration](lean/comparator.json) names nine theorems
 in the namespace `IBWSRegistry`. Each has an independent application in
 [AcceptRegistry.lean](lean/acceptance/AcceptRegistry.lean).
 
@@ -42,20 +47,25 @@ in the namespace `IBWSRegistry`. Each has an independent application in
 | `shift_roots` | Under those bounds and commutation, a positive-end strong limit $X$ gives the strong limit acting by $X$ at every coordinate of the Hilbert sum. | [RegistryCriteria](lean/IBWS/RegistryCriteria.lean) |
 | `hamid_pearcy` | Problem 4.4 with the original left shift, two central identities, both limiting spectra and eigenvalue restrictions, and unitary equivalence. | [RegistryCriteria](lean/IBWS/RegistryCriteria.lean) |
 | `truncation` | The analytic implication of Section 5.4 for a general profile obeying the two relative power bounds. Zeros of the one-sided analytic function are allowed. | [RegistryCriteria](lean/IBWS/RegistryCriteria.lean) |
-| `interpolation` | An explicit third construction on a product of circles. The inverse, bounds, stability, unit circle spectrum and asymptotic constant 1 are unconditional. Only its last transitivity implication has the external premise described below. | [RegistryCurve](lean/IBWS/RegistryCurve.lean) |
+| `bilateral_uniqueness` | For separated profiles, two bilateral sequences in the specified weighted spaces with zero convolution at all integer lags must have a zero factor. | [RegistryCurve](lean/IBWS/RegistryCurve.lean) |
+| `interpolation` | Explicit weights on a product of circles with a two-sided inverse, stability, unit circle spectrum, asymptotic constant 1 and a transitive commutant. | [RegistryCurve](lean/IBWS/RegistryCurve.lean) |
 
-### Scope of the external input
+### Two arguments for the interpolated example
 
+The direct proof treats both Laurent tails. A moving truncation propagates
+a lower bound to a short arc near any chosen angle. A second truncation
+on a larger scale permits division on a circle surrounding a given point.
+Applying the resulting coefficient estimates twice forces a zero factor.
+See [the scalar theorem](lean/IBWS/DirectWeights.lean) and
+[its application to the shift](lean/IBWS/DirectShift.lean).
+
+The [first version](https://hexagonmath.org/2612.08090v1) used
 [Esterle and Volberg, Theorem 5.8, p. 214](https://www.numdam.org/article/ASENS_2002_4_35_2_185_0.pdf#page=30)
-supplies an analytic vector in a nonzero proper closed translation-invariant
-subspace of a scalar weighted sequence space. The local proposition
-`analyticVectorPrinciple` in the last target states exactly the consequence
-used, after transporting by multiplication with the weight. The exponents
-are both 2 and the quotient tends to zero. The proof establishes the
-hypotheses for the example and carries out the deduction from the principle.
-**The literature theorem itself remains unformalized here.** No axiom
-introduces it. Theorems A and B, Section 6, Section 7 and the separate
-truncation theorem are independent of it.
+to get a one-sided analytic vector. Sections 5.3–5.4 retain that argument.
+The alternative Lean lemma `IBWS.Interp.curve_separates` takes the precise
+analytic-vector consequence `EV58` as a hypothesis. That general literature
+result remains unformalized here. All nine comparison targets are independent
+of it, including transitivity in `IBWSRegistry.interpolation`.
 
 ### How the proof works
 
@@ -80,7 +90,7 @@ The [companion paper, v3](https://hexagonmath.org/2612.07899v3) proves a
 stronger chain conclusion in the Hamid–Pearcy class by testing products
 on a single fiber. Section 6 here proves a criterion on arbitrary Hilbert
 spaces and identifies a strong limit on the whole sum. That class requires
-nonscalar limiting spectra. Theorem B has scalar limits. The two shift
+nonscalar limiting spectra. Theorem B has scalar limits. The three shift
 constructions do not use the companion proof. See the
 [full source and correspondence record](lean/formalization.yaml).
 
@@ -101,7 +111,7 @@ python3 -I tools/check_indices.py
 
 Alternatively, `python3 -I tools/verify.py` includes the build.
 `bash tools/check-a.sh` selects the Theorem A acceptance file.
-The default targets are `IBWS` and `Solution`. The eight deliberate
+The default targets are `IBWS` and `Solution`. The nine deliberate
 placeholders in `Challenge.lean` belong exclusively to the independent
 Mathlib-only specification. No proof module imports it. The verification
 script checks direct applications, prints the expanded specifications,

@@ -4,6 +4,26 @@
     "Quot.sound",
     "propext"
   ],
+  "IBWS.Interp.Direct.finish": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.Direct.get_growth": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.Direct.separated": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.Direct.unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "IBWS.Interp.Major.good": [
     "Classical.choice",
     "Quot.sound",
@@ -15,6 +35,11 @@
     "propext"
   ],
   "IBWS.Interp.curve_separates": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWS.Interp.curve_separates_direct": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -250,6 +275,11 @@
     "propext"
   ],
   "IBWS.uniqueB": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "IBWSRegistry.bilateral_uniqueness": [
     "Classical.choice",
     "Quot.sound",
     "propext"
